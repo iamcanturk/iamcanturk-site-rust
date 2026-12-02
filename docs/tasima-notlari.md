@@ -111,3 +111,17 @@ p99: nginx 11–27 ms; önbellekli Rust 3–7 ms. Önbellekli ölçümde nginx s
 - **Lisans:** iskeletten gelen `LICENSE.md` (MIT, Laravel Holdings) silindi. Yazılar Can'ın; repo lisansı Can'ın kararı.
 - **Açık repo:** sunucu IP'si ve SSH anahtar adı repoda yok (`deploy/yayinla.sh` `SUNUCU` ortam değişkeni ister). Origin IP açığa çıkarsa Cloudflare atlanabilir.
 - **gitleaks:** `gitleaks git --staged --redact .` dört yazının ön bilgisindeki `key:` satırını (`shodan-vnc-2026` gibi slug) `generic-api-key` sandı. `.gitleaks.toml` sadece `content/` altında, sadece `key: <slug>` biçimini geçirir; geri kalan kurallar varsayılan.
+
+### Yayın (3 Aralık 2026, Can'ın kararı: "siteyi yayına al", root anahtarıyla, doğrudan geçiş, "müşteri sitelerini bozma")
+- Sunucu: x86_64, Ubuntu 26.04, 2 çekirdek, ~3,8 GB RAM, CloudPanel, nginx 1.30.6. Aynı nginx'te başka siteler de var.
+- **Derleme sunucuda değil:** Mac'te Docker (`rust:1-bookworm`, `gcc-x86-64-linux-gnu`) ile çapraz derleme, 2 dk 50 sn. Sunucuda derlemek 2 çekirdeği dakikalarca doldurup diğer siteleri yavaşlatırdı.
+- Yerleşim: `/home/iamcanturk/site-rust/{surumler/<sürüm>, current, shared/.env}`. `public/shorts` → `~/shorts-medya` (videolar yerelden rsync ile oraya gelmeye devam eder). `APP_KEY` sunucuda üretildi, ekrana basılmadı.
+- `deploy/iamcanturk-site.service`: `iamcanturk` kullanıcısı, `127.0.0.1:8811`, `MemoryMax=256M`, `CPUQuota=100%` (bir çekirdek), `ProtectSystem=strict`, sadece kendi klasörüne yazar.
+- Geçişten önce sunucuda 460 `dist/` adresi canlı nginx ile yeni servise ayrı ayrı istendi (Cloudflare yok, tuzaklar hariç: honeypot kaydı kirlenmesin). 13 fark: 10'u `charset` (nginx'in `charset utf-8`'i proxy yanıtına da eklediği için geçişte kapandı), 3'ü 301'lerin boş HTML gövdesi.
+- **nginx:** sadece `iamcanturk.dev.conf` değişti. Yedek `/root/iamcanturk.dev.conf.astro-20261202-214851`. `nginx -t` geçti, `reload` (restart değil). Diğer vhost'lar reload'dan sonra tek tek istendi, hepsi önceki gibi (filiz 503: kendi bakım sayfası, 5 Ağustos'tan beri).
+- Vhost'ta kalan: TLS, www, Cloudflare gerçek IP, eski klasörler (`/cvb` …), `/wp-content/uploads/`, ACME. Gerisi `location /` → `127.0.0.1:8811`. Host sabit `iamcanturk.dev` (uygulamanın Host denetimi), `X-Forwarded-For` = gerçek IP (istemcinin yolladığı zincir atılır).
+- **Honeypot kaydı:** `honeypot-cek.sh` `honeypot.log`'u okuyor. nginx, `X-Powered-By: nice-try/1.0` taşıyan yanıtları (`map $upstream_http_x_powered_by`) aynı biçimle `honeypot.log`'a, gerisini `access.log`'a yazar.
+- **Yedek yol:** uygulama cevap vermezse (502/504) nginx `@statik` ile son Astro derlemesini verir. `site-guncelle.sh` cron'u o derlemeyi güncel tutmaya devam ediyor. Servis yeniden başlarken de bu yol çalışır.
+- **Geri dönüş:** `cp /root/iamcanturk.dev.conf.astro-20261202-214851 /etc/nginx/sites-enabled/iamcanturk.dev.conf && nginx -t && systemctl reload nginx`.
+- CloudPanel arayüzünden vhost kaydedilirse bu dosyanın üstüne yazar: vhost değişikliği `deploy/nginx-iamcanturk.dev.conf`'tan yapılmalı.
+- Sonraki yayınlar: `SUNUCU=root@<ip> SSH_ANAHTAR=<anahtar> deploy/yayinla.sh` (commit'siz değişiklikle çalışmaz; yeni sürüm cevap vermezse eski sürüme döner).

@@ -1,7 +1,7 @@
 # iamcanturk.dev, Laravel Rust sürümü
 
 [iamcanturk.dev](https://iamcanturk.dev)'in [Laravel Rust](https://github.com/laravel/rust-framework) (`laravel-rust` 0.1.4, beta) ile yazılmış hali.
-Canlı site hâlâ Astro + nginx; bu repo taşımanın kendisi ve ölçümleri.
+3 Aralık 2026'dan beri canlı site bu repodan çalışıyor (nginx önde, TLS için). Taşıma notları, ölçümler ve yayın adımları `docs/`'ta.
 
 - Taşıma notları ve ölçümler: [docs/tasima-notlari.md](docs/tasima-notlari.md)
 - Eski ve yeni sitenin adres adres karşılaştırması: [docs/karsilastirma-raporu.md](docs/karsilastirma-raporu.md)
@@ -13,6 +13,14 @@ cp .env.example .env   # APP_KEY boşsa: ./target/debug/iamcanturk-site key:gene
 npm ci && npx vite build
 cargo run -- serve --port 8811
 ```
+
+## Yayın
+
+```bash
+SUNUCU=root@<ip> SSH_ANAHTAR=~/.ssh/<anahtar> deploy/yayinla.sh
+```
+
+Sunucu düzeni, nginx vhost'u ve geri dönüş: [docs/tasima-notlari.md](docs/tasima-notlari.md) ("Yayın" bölümü), `deploy/`.
 
 ## Test
 
