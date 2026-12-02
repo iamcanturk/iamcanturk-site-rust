@@ -1,0 +1,101 @@
+{#- Astro bileşenlerinin karşılığı: PageHead, PostList, ProjectCard, CveCard, ShortCard, Social -#}
+
+{%- macro page_head(kicker, title, text=none, pose=none, bg="siber", buddy=none, say=none, top=none, extra=none) -%}
+{%- set gunlu = bg in ["kutuphane", "ev", "ofis", "soc", "oda", "kafe"] -%}
+<header class="page-head"{% if buddy %} data-buddy="{{ buddy }}"{% endif %}{% if say %} data-say="{{ say }}"{% endif %}>
+  <div class="bg{% if gunlu %} gunlu{% endif %}" style="--bg-gece:url(/img/bg-{{ bg }}.webp){% if gunlu %};--bg-gun:url(/img/bg-{{ bg }}-gun.webp){% endif %}" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      {% if top %}{{ top|safe }}{% endif %}
+      <div class="kicker">{{ kicker }}</div>
+      <h1>{{ title }}</h1>
+      {% if text %}<p>{{ text }}</p>{% endif %}
+      {% if extra %}{{ extra|safe }}{% endif %}
+    </div>
+    {% if pose %}<img class="pose" src="/img/{{ pose }}.webp" alt="" width="114" height="190">{% endif %}
+  </div>
+</header>
+{%- endmacro -%}
+
+{%- macro post_list(posts) -%}
+<ul class="posts">
+  {% for p in posts %}
+  <li>
+    <a class="post-row" href="{{ p.href }}">
+      <time datetime="{{ p.iso }}">{{ p.short }} {{ p.year }}</time>
+      <div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+        <span class="kind">{{ p.read }}{% if p.tags %} · #{{ p.tags|map(attribute="name")|join(" #") }}{% endif %}</span>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro -%}
+
+{%- macro project_card(p, T) -%}
+<a class="card px-box" href="{{ p.href }}" data-accent="green">
+  <div class="bar"><i></i><i></i><i></i><span>~/{{ p.title|lower }}</span></div>
+  <div class="body">
+    <span class="meta">{{ p.tagline }}</span>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+    <ul class="tags">
+      {% for x in p.tags %}<li><span>{{ x }}</span></li>{% endfor %}
+      <li>{% if p.status == "acik-kaynak" %}<span class="st">{{ T.oss }}</span>{% else %}<span class="wip">{{ T.wip }}</span>{% endif %}</li>
+    </ul>
+  </div>
+  <div class="foot"><span>{{ T.inspect }}</span><span class="meta">{{ p.year }}</span></div>
+</a>
+{%- endmacro -%}
+
+{%- macro cve_card(c, T) -%}
+<a class="card px-box" href="{{ c.href }}" data-accent="red">
+  <div class="bar"><i></i><i></i><i></i><span>{{ c.product }} &lt; {{ c.fixed }}</span></div>
+  <div class="body">
+    <div class="cve-id">{{ c.cve }}</div>
+    <h3 style="font-size:19px">{{ c.title }}</h3>
+    <p>{{ c.summary }}</p>
+    <div class="cve-meta">
+      <span class="sev {{ c.cls }}">{{ c.sev }}</span>
+      <span>CVSS <span class="dg">{{ c.cvss_fixed }}</span></span>
+      <span class="cvss {{ c.cls }}" data-score="{{ c.cvss }}" role="img" aria-label="CVSS {{ c.cvss_num }} / 10"></span>
+    </div>
+  </div>
+  <div class="foot"><span>{{ T.readDetail }}</span><span class="meta">{{ c.month }}</span></div>
+</a>
+{%- endmacro -%}
+
+{%- macro short_card(s) -%}
+<a class="card px-box short-card" href="{{ s.href }}" data-accent="gold">
+  <div class="thumb">
+    {% if s.poster %}<img src="{{ s.poster }}" alt="" loading="lazy" width="540" height="960">{% else %}<img src="/img/point_viewer.webp" alt="" loading="lazy" style="object-fit:contain;padding:24px">{% endif %}
+    <span class="play" aria-hidden="true"></span>
+  </div>
+  <div class="body">
+    <span class="no">#{{ s.no2 }} · {{ s.short }} · {{ s.kind }}</span>
+    <h3>{{ s.title_html|safe }}</h3>
+    <p>{{ s.hook }}</p>
+  </div>
+</a>
+{%- endmacro -%}
+
+{%- macro social(items, T, compact=false) -%}
+<div class="social{% if compact %} compact{% endif %}">
+  {% for i in items %}
+  {% if i.url %}
+  <a class="px-box s-item" href="{{ i.url }}" rel="me noopener" target="_blank" style="--c:{{ i.color }}">
+    <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+    <span><small>{{ i.name }}</small><b>{{ i.handle }}</b></span>
+    {% if not compact %}<em>{{ T.follow }} →</em>{% endif %}
+  </a>
+  {% else %}
+  <div class="px-box s-item off" style="--c:{{ i.color }}">
+    <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+    <span><small>{{ i.name }}</small><b>{{ T.soon }}</b></span>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{%- endmacro -%}

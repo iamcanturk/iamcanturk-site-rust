@@ -1,0 +1,59 @@
+/* Bug avı oyunu (anasayfa girişi ve 404) */
+.hunt-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.hunt-field.playing .hunt-layer { z-index: 7; }
+.hbug { position: absolute; left: 0; top: 0; width: var(--s, 44px); height: var(--s, 44px); padding: 6px; border: 0; background: none; cursor: crosshair; pointer-events: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.hbug svg { width: 100%; height: 100%; display: block; overflow: visible; animation: crawl .22s steps(2) infinite; }
+.hbug[data-type="armor"]::after { content: ""; position: absolute; inset: 1px; border: 3px solid #a4b5ff; box-shadow: 0 0 0 2px rgba(11,13,24,.6), 0 0 10px 1px rgba(164,181,255,.6); pointer-events: none; }
+.hbug.cracked::after { border-style: dashed; opacity: .6; }
+.hbug[data-type="gold"] svg { filter: drop-shadow(0 0 6px rgba(255, 201, 74, .8)); }
+.hbug[data-type="feature"] svg { animation: none; }
+.hbug[data-type="feature"]::before { content: "✓"; position: absolute; right: -2px; top: -4px; font: 16px var(--font-term); color: var(--violet-l); }
+.hbug.dead { pointer-events: none; }
+.hbug.dead svg { animation: squash .3s steps(3) forwards; }
+@keyframes crawl { 50% { transform: translateY(1px) scaleX(.94); } }
+@keyframes squash { to { transform: scale(1.35, .3); opacity: .2; } }
+
+.hunt-pop { position: absolute; z-index: 9; font: 26px var(--font-term); color: var(--green); pointer-events: none; text-shadow: 2px 2px 0 var(--shadow); animation: hrise .75s steps(7) forwards; white-space: nowrap; }
+.hunt-pop.bad { color: var(--red); } .hunt-pop.gold { color: var(--gold); } .hunt-pop.miss { color: var(--muted); font-size: 20px; }
+.hunt-pop.big { font-size: 32px; }
+@keyframes hrise { to { transform: translateY(-40px); opacity: 0; } }
+.hunt-spark { position: absolute; z-index: 8; width: 6px; height: 6px; pointer-events: none; }
+.hunt-splat { position: absolute; z-index: 1; width: 30px; height: 12px; background: radial-gradient(ellipse at center, rgba(61,220,132,.55) 0 45%, transparent 46%); pointer-events: none; animation: splat 1.6s steps(4) forwards; }
+@keyframes splat { 70% { opacity: .8; } to { opacity: 0; } }
+.hunt-field.shake { animation: shake .24s steps(4); }
+@keyframes shake { 25% { transform: translate(-4px, 2px); } 50% { transform: translate(4px, -2px); } 75% { transform: translate(-2px, 0); } }
+
+/* Üst gösterge */
+.hunt-hud { position: absolute; left: 50%; top: 14px; z-index: 10; transform: translateX(-50%); display: none; gap: 6px; pointer-events: none; }
+.hunt-field.playing .hunt-hud { display: flex; }
+.hunt-hud div { min-width: 76px; padding: 4px 10px; text-align: center; background: var(--glass); border: 3px solid var(--line-2); }
+.hunt-hud b { display: block; font: 34px/1 var(--font-term); font-weight: 400; color: var(--ink); }
+.hunt-hud small { font: 400 11px var(--font-pixel); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.hunt-hud .time b { color: var(--gold); } .hunt-hud .time.low b { color: var(--red); animation: blink 0.5s steps(2) infinite; }
+.hunt-hud .combo b { color: var(--green); }
+.hunt-hud .combo.hot { border-color: var(--green); }
+
+/* Oyun sonu paneli */
+.hunt-over { position: absolute; inset: 0; z-index: 12; display: none; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.hunt-field.over .hunt-over { display: grid; }
+.hunt-over .panel { width: min(100%, 380px); text-align: center; background: var(--panel); border: var(--px) solid var(--gold); box-shadow: 8px 8px 0 var(--shadow); animation: panel-in .3s steps(4); }
+@keyframes panel-in { from { transform: scale(.85); opacity: 0; } }
+.hunt-over .bar { justify-content: flex-start; }
+.hunt-over .in { padding: 18px 18px 20px; display: grid; gap: 8px; }
+.hunt-over h3 { font-size: 26px; }
+.hunt-over .sc { font: 72px/1 var(--font-term); color: var(--gold); }
+.hunt-over .hbest { font: 20px var(--font-term); color: var(--muted); }
+.hunt-over .hbest.new { color: var(--green); }
+.hunt-over .rank { font: 400 18px var(--font-pixel); color: var(--ink); }
+.hunt-over .rank small { display: block; font: 17px var(--font-term); color: var(--muted); }
+.hunt-over .btns { justify-content: center; margin-top: 8px; gap: 10px; }
+.hunt-over .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.hunt-over .x { position: absolute; }
+
+@media (max-width: 860px) {
+  .hunt-hud { top: 10px; gap: 4px; }
+  .hunt-hud div { min-width: 64px; padding: 3px 6px; }
+  .hunt-hud b { font-size: 28px; }
+  .hunt-over .sc { font-size: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .hbug svg { animation: none; } }

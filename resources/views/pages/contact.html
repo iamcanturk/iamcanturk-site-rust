@@ -1,0 +1,29 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{{ ui.page_head(T.contactKicker, T.contactTitle, T.contactText, pose="coffee_sip", bg="kafe") }}
+<section class="block">
+  <div class="wrap grid-2" style="align-items:start">
+    <div class="px-box">
+      <div class="bar"><i></i><i></i><i></i><span>~/{% if lang == "tr" %}iletisim{% else %}contact{% endif %}.sh</span></div>
+      <div class="term">
+        <div><span class="p">$</span> echo $EMAIL</div>
+        <div><a id="mail" data-u="{{ parts[0] }}" data-d="{{ parts[1] }}" href="{{ home }}">{{ T.jsMail }}</a></div>
+        <div style="margin-top:12px"><span class="p">$</span> cat {% if lang == "tr" %}konular{% else %}topics{% endif %}.txt</div>
+        {% for x in T.contactTopics %}<div>- {{ x }}</div>{% endfor %}
+        <div style="margin-top:12px"><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></div>
+      </div>
+      <div class="btns" style="padding:0 18px 18px">
+        <a class="btn" id="mail-btn" href="{{ home }}">{{ T.sendMail }}</a>
+        <button class="btn ghost" type="button" id="mail-copy" data-done="{{ T.copied }}">{{ T.copyMail }}</button>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:24px;margin:0 0 16px">{{ T.followTitle }}</h2>
+      {{ ui.social(social, T, compact=true) }}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block head %}{{ vite("resources/css/social.css") }}{% endblock %}
+{% block scripts %}{{ vite("resources/js/contact.ts") }}{% endblock %}

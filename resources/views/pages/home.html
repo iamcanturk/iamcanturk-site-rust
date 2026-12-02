@@ -1,0 +1,38 @@
+{#- src/views/Odalar.astro: ana sayfa. 2 kat × 3 oda + asansör; maskotun odası Bursa saatine göre seçilir. -#}
+{% extends "layouts.base" %}
+{% block head %}{{ vite("resources/css/odalar.css") }}{% endblock %}
+{% block main %}
+  {#- Gündüz/gece çizimi resimler yüklenmeden seçilir (açık tema = gündüz); Bursa saati maskotun odası için #}
+  <script>(function(){var q=new URLSearchParams(location.search).get("saat"),h=q!==null&&/^\d{1,2}$/.test(q)?+q%24:+new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",hourCycle:"h23"}).format(new Date());var r=document.documentElement;r.dataset.saat=h;if(r.dataset.theme==="light")r.classList.add("gunduz")})();</script>
+  <h1 class="sr-only">{{ L.h1 }}</h1>
+  <section class="bina dark-island{% if gunduz %} gunduz-var{% endif %}" id="bina" aria-label="{{ L.odalar }}" data-selam="{{ L.selam }}" data-hemen="{{ L.hemen }}" data-lang="{{ lang }}">
+    <nav class="odalar" aria-label="{{ L.odalar }}">
+      {% for o in odalar %}
+        <a class="oda" id="oda-{{ o.id }}" href="{{ o.href }}" data-accent="{{ o.renk }}" data-kat="{{ o.kat }}" data-dur="{{ o.dur }}" data-poz="{{ o.poz }}" data-soz="{{ o.soz }}">
+          <div class="sahne-ic" aria-hidden="true">
+            <img class="arka gece" src="/img/odalar/{{ o.bg }}.webp" srcset="/img/odalar/{{ o.bg }}-540.webp 540w, /img/odalar/{{ o.bg }}.webp 1080w" sizes="(max-width: 720px) 60vw, 36vw" alt="" width="1080" height="876" decoding="async" loading="{% if gunduz %}lazy{% else %}eager{% endif %}">
+            {% if gunduz %}<img class="arka gun" src="/img/odalar/gun-{{ o.bg }}.webp" srcset="/img/odalar/gun-{{ o.bg }}-540.webp 540w, /img/odalar/gun-{{ o.bg }}.webp 1080w" sizes="(max-width: 720px) 60vw, 36vw" alt="" width="1080" height="876" decoding="async" loading="lazy">{% endif %}
+            {% if o.id == "shorts" and vitrin_poster %}<span class="tv-ekran"><img src="{{ vitrin_poster }}" alt="" width="180" height="320" loading="lazy" decoding="async"></span>{% endif %}
+            <div class="fxler">
+              {% for f in o.fx %}{% if f.buhar %}<i class="fx fx-buhar" style="{{ f.style }}"><b></b><b></b><b></b></i>{% else %}<i class="fx fx-{{ f.tur }}" style="{{ f.style }}"></i>{% endif %}{% endfor %}
+            </div>
+          </div>
+          <span class="levha"><b>{{ o.ad }}</b><small>{{ o.not }}</small>{% if o.on %}<span class="on">{{ o.on }}</span>{% endif %}</span>
+          {% if o.id == "guvenlik" %}
+            <span class="buglar" aria-hidden="true">
+              {% for b in ["bug", "fast", "armor", "gold"] %}<span class="bbug" style="--i:{{ loop.index0 }}"><svg viewBox="0 0 9 8"><use href="#bug-{{ b }}"></use></svg></span>{% endfor %}
+            </span>
+          {% endif %}
+          <span class="oda-balon">{{ L.selamKisa }}</span>
+          <img class="oda-poz" src="/img/odalar/m-{{ o.poz }}.webp" alt="" height="260" loading="lazy" decoding="async">
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="kuyu" aria-hidden="true"><div class="kabin" id="kabin"><span class="gosterge" id="gosterge">1</span></div></div>
+    <div class="maskot" id="maskot" aria-hidden="true">
+      <div class="balon" id="balon"></div>
+      <img id="maskot-img" src="/img/odalar/m-front.webp" alt="" width="132" height="260">
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}{{ vite("resources/js/odalar.ts") }}{% endblock %}

@@ -1,0 +1,14 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+[remote "origin"]
+	url = https://www.youtube.com/watch?v=dQw4w9WgXcQ
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+[user]
+	name = Nice Try
+	email = honeypot@iamcanturk.dev
+# {{IP}} · {{ZAMAN}} · bu depo bir honeypot.

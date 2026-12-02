@@ -1,0 +1,10 @@
+# Yazıların ön bilgisindeki `key:` iki dil sürümünü eşleştiren slug'dır (ör. shodan-vnc-2026), gizli bilgi değil.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "content/ ön bilgisindeki dil eşleştirme anahtarı"
+condition = "AND"
+paths = ['''^content/''']
+regexTarget = "match"
+regexes = ['''^key: [a-z0-9-]+$''']

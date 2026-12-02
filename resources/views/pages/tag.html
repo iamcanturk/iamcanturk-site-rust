@@ -1,0 +1,7 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{% set top %}<div class="crumbs"><a href="{{ blog }}">{{ T.blogTitle }}</a> /</div>{% endset %}
+{{ ui.page_head('grep -r "#' ~ tag ~ '"', title, text, pose="reading", bg="kutuphane", top=top) }}
+<section class="block"><div class="wrap narrow">{{ ui.post_list(posts) }}</div></section>
+{% endblock %}

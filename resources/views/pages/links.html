@@ -1,0 +1,61 @@
+{#- src/views/Links.astro: bağlantı sayfası (link-in-bio) -#}
+{% extends "layouts.base" %}
+{% block head %}{{ vite("resources/css/links.css") }}{% endblock %}
+{% block main %}
+  <div class="lk" id="lk">
+    <div class="lk-in">
+      <header class="lk-head">
+        <img class="av" src="/img/avatar.webp" alt="Can Türk'ün pixel art avatarı" width="120" height="120">
+        <h1>Can Türk<span class="cur" aria-hidden="true"></span></h1>
+        <p class="role">{{ L.role }}</p>
+        <p class="bio">{{ L.bio }}</p>
+      </header>
+
+      {% if son %}
+      <a class="hl{% if not son.poster %} nopic{% endif %}" href="{{ son.href }}">
+        {% if son.poster %}<img src="{{ son.poster }}" alt="" width="540" height="960" loading="lazy">{% endif %}
+        <span class="hl-t">
+          <small>{{ L.today }} · {{ son.yayin_short }}</small>
+          <b>{{ son.title_html|safe }}</b>
+          <em>{{ son.hook }}</em>
+        </span>
+      </a>
+      {% elif ilk %}
+      <a class="hl nopic" href="{{ shorts_href }}">
+        <span class="hl-t">
+          <small>Pixel Shorts · {{ ilk.short }}</small>
+          <b>{{ ilk.starts }}</b>
+          <em>{{ T.shortsPitch }}</em>
+        </span>
+      </a>
+      {% endif %}
+
+      <nav aria-label="{{ L.title }}">
+        <ul class="list">
+          {% for i in site_items %}
+          <li><a class="it" href="{{ i.href }}" style="--c:{{ i.color }}">
+            <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+            <span><b{% if i.k == "web" %} class="mono"{% endif %}>{{ i.label }}</b>{% if i.sub %}<small>{{ i.sub }}</small>{% endif %}</span><i aria-hidden="true">→</i>
+          </a></li>
+          {% endfor %}
+        </ul>
+        <h2>{{ L.social }}</h2>
+        <ul class="list">
+          {% for i in social_items %}
+          <li><a class="it" href="{{ i.href }}" rel="me noopener" target="_blank" style="--c:{{ i.color }}">
+            <svg viewBox="0 0 8 8" aria-hidden="true"><path d="{{ i.icon }}"></path></svg>
+            <span><b>{{ i.label }}</b><small>{{ i.sub }}</small></span><i aria-hidden="true">↗</i>
+          </a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <footer class="lk-foot">
+        <a href="{% if lang == 'tr' %}/en/links/{% else %}/linkler/{% endif %}" hreflang="{{ other }}">{{ L.other }}</a>
+        <span>·</span>
+        <a href="{{ m.home }}">iamcanturk<b>.dev</b></a>
+      </footer>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}{{ vite("resources/js/links.ts") }}{% endblock %}

@@ -1,0 +1,19 @@
+{#- src/views/NotFound.astro -#}
+{% extends "layouts.base" %}
+{% block head %}{{ vite("resources/css/notfound.css") }}{% endblock %}
+{% block main %}
+  <section class="lost" data-game="{{ game }}" data-share-tpl="{{ share_tpl }}" data-lost="{{ lost_tpl }}" data-share="{{ share }}">
+    <div class="wrap">
+      <div class="big" aria-hidden="true">404</div>
+      <img src="/img/facepalm.webp" alt="" width="140" height="232" style="height:170px;width:auto">
+      <h1>{{ T.nfTitle }}</h1>
+      <p>{{ T.nfText }}</p>
+      <p class="lscore" id="lost-n">{{ lost0 }}</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="{{ m.home }}">{{ T.nfHome }}</a>
+        <button class="btn gold" type="button" id="lost-start">{{ T.game.start }}</button>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}{{ vite("resources/js/notfound.ts") }}{% endblock %}

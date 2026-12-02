@@ -1,0 +1,117 @@
+# iamcanturk.dev — arama motorları ve yapay zekâ tarayıcıları içeriği okumaya ve kaynak göstererek alıntılamaya davetlidir.
+# Search engines and AI crawlers are welcome to read and quote this content with attribution.
+# Bazı kapılar bilerek açık bırakıldı. Girmeyin, sizin için değiller. / Some doors are left open on purpose. Do not enter.
+
+User-agent: *
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+User-agent: CCBot
+Allow: /
+Disallow: /yonetim/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /_tuzak/
+
+Sitemap: https://iamcanturk.dev/sitemap.xml
+
+# Yapay zekâ profili / AI profile: https://iamcanturk.dev/llms.txt · https://iamcanturk.dev/en/llms.txt
+# Tüm içerik / full content: https://iamcanturk.dev/llms-full.txt
+# Her sayfanın Markdown sürümü: adresin sonundaki / yerine .md (ör. https://iamcanturk.dev/hakkimda.md)

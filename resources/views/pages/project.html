@@ -1,0 +1,39 @@
+{% extends "layouts.base" %}
+{% block main %}
+<header class="page-head">
+  <div class="bg gunlu" style="--bg-gece:url(/img/bg-ofis.webp);--bg-gun:url(/img/bg-ofis-gun.webp)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="breadcrumb"><a href="{{ projects }}">{{ T.projectsTitle }}</a> /</nav>
+      <div class="kicker" style="margin-top:10px">{{ d.tagline }}</div>
+      <h1>{{ d.title }}</h1>
+      <p>{{ d.description }}</p>
+      <div class="btns" style="margin-top:22px">
+        <a class="btn" href="{{ d.repo }}" rel="noopener" target="_blank">{{ T.onGithub }}</a>
+        {% if d.site %}<a class="btn ghost" href="{{ d.site }}" rel="noopener">{{ T.visitSite }}</a>{% endif %}
+      </div>
+    </div>
+    <img class="pose" src="/img/{{ pose }}.webp" alt="" width="114" height="190">
+  </div>
+</header>
+<section class="block">
+  <div class="wrap detail">
+    <article class="prose">{{ html|safe }}</article>
+    <aside>
+      <div class="px-box">
+        <div class="bar"><i></i><i></i><i></i><span>~/{{ d.title|lower }}/README</span></div>
+        <div class="side-box">
+          <div class="cve-meta"><span>{{ T.status }}</span>{% if d.status == "acik-kaynak" %}<span class="sev low">{{ T.oss|upper }}</span>{% else %}<span class="sev med">{{ T.wip|upper }}</span>{% endif %}</div>
+          {% if d.license %}<div class="cve-meta"><span>{{ T.license }}</span><b>{{ d.license }}</b></div>{% endif %}
+          {% if d.year %}<div class="cve-meta"><span>{{ T.year }}</span><b>{{ d.year }}</b></div>{% endif %}
+          <ul class="tags">{% for x in d.tags %}<li><span>{{ x }}</span></li>{% endfor %}</ul>
+        </div>
+      </div>
+      <div class="px-box side-box">
+        <h3>{{ T.otherProjects }}</h3>
+        {% for o in others %}<a href="{{ o.href }}">{{ o.title }} <small style="color:var(--muted)">· {{ o.tagline }}</small></a>{% endfor %}
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

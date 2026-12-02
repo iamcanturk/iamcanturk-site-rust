@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caught 🕵️ · iamcanturk.dev</title>
+<style>
+  :root { --bg: #0b0d18; --panel: #151a31; --line: #2a3161; --ink: #f2f4ff; --muted: #98a0c3; --gold: #ffc94a; --red: #ff5c6c; --green: #3ddc84; --blue: #a4b5ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(rgba(164,181,255,.07) 1px, transparent 1.6px) 0 0/24px 24px, var(--bg); color: var(--ink); font: 17px/1.55 ui-monospace, "SF Mono", Menlo, monospace; }
+  main { width: min(100%, 680px); background: var(--panel); border: 4px solid var(--red); box-shadow: 8px 8px 0 #04050b; }
+  .bar { display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-bottom: 4px solid var(--line); color: var(--muted); font-size: 14px; }
+  .bar i { width: 10px; height: 10px; display: inline-block; } .bar i:nth-child(1) { background: var(--red); } .bar i:nth-child(2) { background: var(--gold); } .bar i:nth-child(3) { background: var(--green); }
+  .in { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 22px; align-items: center; }
+  img { width: 130px; height: auto; image-rendering: pixelated; animation: bob 1s steps(2) infinite; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  h1 { margin: 0 0 8px; font-size: 26px; color: var(--gold); }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .log { margin: 0 22px 22px; padding: 12px 14px; background: #0b0d18; border: 3px solid var(--line); font-size: 15px; color: var(--green); white-space: pre-wrap; min-height: 9.5em; }
+  .log b { color: var(--red); font-weight: 400; }
+  a { color: var(--blue); }
+  .cur { display: inline-block; width: .55em; height: 1em; background: var(--green); vertical-align: -.15em; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 560px) { .in { grid-template-columns: 1fr; text-align: center; } img { justify-self: center; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><i></i><i></i><i></i><span>~/honeypot/caught.log</span></div>
+  <div class="in">
+    <img src="/img/hacker_caught.webp" alt="A pixel-art hacker getting caught" width="130" height="216">
+    <div>
+      <h1>Caught. 🕵️</h1>
+      <p>There's no WordPress here. Not anymore, anyway. This site is static: no login page, no database, no door. Just you and this honeypot.</p>
+      <p class="muted">Yakalandın. Burada WordPress yok, panel yok, veritabanı yok.</p>
+    </div>
+  </div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <p class="muted" style="margin:0 22px 22px">Since you made it this far, learn something: <a href="/en/shorts/">Pixel Shorts</a> · If you found a real vulnerability, <a href="/en/security/">report it here</a>. Thank you.</p>
+</main>
+<script>
+  // A harmless "logging" animation. The real log is a plain line on the server.
+  var lines = [
+    "$ whoami",
+    "visitor ({{IP}})",
+    "$ date",
+    "{{ZAMAN}}",
+    "$ ./try-passwords --target wp-admin",
+    "<b>ERROR:</b> target not found. This is a static site. 😄",
+    "$ ./add-to-wall-of-shame {{IP}}",
+    "[████████████████████] 100%  added.",
+    "$ echo 'better luck next time'",
+    "better luck next time"
+  ];
+  var el = document.getElementById("log"), i = 0;
+  (function next() {
+    if (i >= lines.length) { el.insertAdjacentHTML("beforeend", '<span class="cur"></span>'); return; }
+    el.insertAdjacentHTML("beforeend", lines[i++] + "\n");
+    setTimeout(next, 420);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "layouts.base" %}
+{% block main %}
+<header class="page-head">
+  <div class="bg gunlu" style="--bg-gece:url(/img/bg-soc.webp);--bg-gun:url(/img/bg-soc-gun.webp)" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="breadcrumb"><a href="{{ security }}">{{ T.secTitle }}</a> /</nav>
+      <div class="cve-id" style="margin-top:14px;font-size:40px">{{ c.cve }}</div>
+      <h1 style="font-size:clamp(26px,4.4vw,44px)">{{ c.title }}</h1>
+      <div class="cve-meta">
+        <span class="sev {{ c.cls }}">{{ c.sev }}</span>
+        <span>CVSS <span class="dg">{{ c.cvss_fixed }}</span></span>
+        <span class="cvss {{ c.cls }}" data-score="{{ c.cvss }}" role="img" aria-label="CVSS {{ c.cvss_num }} / 10"></span>
+      </div>
+    </div>
+    <img class="pose" src="/img/magnify.webp" alt="" width="114" height="190">
+  </div>
+</header>
+<section class="block">
+  <div class="wrap detail">
+    <article class="prose">{{ html|safe }}</article>
+    <aside>
+      <div class="px-box">
+        <div class="bar"><i></i><i></i><i></i><span>{{ c.cve|lower }}</span></div>
+        <div class="side-box">
+          <div class="cve-meta"><span>{{ T.product }}</span><b>{{ c.product }}</b></div>
+          <div class="cve-meta"><span>{{ T.affected }}</span><b>&lt; {{ c.fixed }}</b></div>
+          <div class="cve-meta"><span>{{ T.fixed }}</span><b style="color:var(--green)">{{ c.fixed }}</b></div>
+          <div class="cve-meta"><span>{{ T.published }}</span><b>{{ c.month }}</b></div>
+        </div>
+      </div>
+      {% if c.refs %}
+      <div class="px-box side-box">
+        <h3>{{ T.refs }}</h3>
+        {% for r in c.refs %}<a href="{{ r.url }}" rel="noopener" target="_blank">{{ r.label }} ↗</a>{% endfor %}
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

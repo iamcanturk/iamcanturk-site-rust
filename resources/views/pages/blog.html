@@ -1,0 +1,13 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{{ ui.page_head(T.blogKicker, T.blogTitle, T.blogText, pose="reading", bg="kutuphane") }}
+<section class="block">
+  <div class="wrap narrow">
+    <div class="sec-head"><h2 class="sr">{{ T.tags }}</h2>
+      <ul class="tags">{% for x in tags %}<li><a href="{{ x.href }}">#{{ x.name }}</a></li>{% endfor %}<li><a href="{{ rss }}">RSS</a></li></ul>
+    </div>
+    {{ ui.post_list(posts) }}
+  </div>
+</section>
+{% endblock %}

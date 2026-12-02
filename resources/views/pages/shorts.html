@@ -1,0 +1,20 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{{ ui.page_head(T.shortsKicker, T.shortsTitle, T.shortsText, pose="point_viewer", bg="ev") }}
+{% if shorts %}
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ T.shortsLive }}</h2><p>{{ live_text }}</p></div>
+    <div class="grid-3">{% for s in shorts %}{{ ui.short_card(s) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+<section class="block band">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ T.followTitle }}</h2><p>{{ T.followText }}</p></div>
+    {{ ui.social(social, T) }}
+  </div>
+</section>
+{% endblock %}
+{% block head %}{{ vite("resources/css/social.css") }}{% endblock %}

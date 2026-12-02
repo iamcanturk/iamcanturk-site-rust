@@ -1,0 +1,27 @@
+# /etc/systemd/system/iamcanturk-site.service
+# iamcanturk.dev, Laravel Rust. nginx önde (TLS, Cloudflare gerçek IP) ve 127.0.0.1:8811'e proxy yapar.
+# Sunucuda başka siteler de var: bellek ve CPU sınırlı, sadece kendi klasörüne yazar.
+[Unit]
+Description=iamcanturk.dev (Laravel Rust)
+After=network.target
+
+[Service]
+User=iamcanturk
+Group=iamcanturk
+WorkingDirectory=/home/iamcanturk/site-rust/current
+Environment=APP_ENV=production APP_DEBUG=false APP_URL=https://iamcanturk.dev
+ExecStart=/home/iamcanturk/site-rust/current/iamcanturk-site serve --host 127.0.0.1 --port 8811 -q
+Restart=always
+RestartSec=2
+MemoryMax=256M
+CPUQuota=100%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/iamcanturk/site-rust
+PrivateTmp=yes
+StandardOutput=append:/home/iamcanturk/logs/site-rust.log
+StandardError=append:/home/iamcanturk/logs/site-rust.log
+
+[Install]
+WantedBy=multi-user.target

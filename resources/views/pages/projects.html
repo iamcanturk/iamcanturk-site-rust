@@ -1,0 +1,6 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{{ ui.page_head(T.projectsKicker, T.projectsTitle, T.projectsText, pose="present", bg="ofis") }}
+<section class="block"><div class="wrap"><div class="tezgah dark-island"><div class="grid-3">{% for p in projects %}{{ ui.project_card(p, T) }}{% endfor %}</div></div></div></section>
+{% endblock %}

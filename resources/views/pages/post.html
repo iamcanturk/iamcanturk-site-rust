@@ -1,0 +1,44 @@
+{% extends "layouts.base" %}
+{% block main %}
+<header class="page-head">
+  <div class="bg gunlu" style="--bg-gece:url(/img/bg-kutuphane.webp);--bg-gun:url(/img/bg-kutuphane-gun.webp)" aria-hidden="true"></div>
+  <div class="wrap narrow" style="display:block">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="{{ blog }}">{{ T.blogTitle }}</a> /</nav>
+    <h1 style="margin-top:10px">{{ p.title }}</h1>
+    <p>{{ p.description }}</p>
+    <div class="post-meta">
+      <time datetime="{{ p.iso }}">{{ p.long }}</time>
+      <span>· {{ p.read }}</span>
+      <ul class="tags">{% for x in p.tags %}<li><a href="{{ x.href }}">#{{ x.name }}</a></li>{% endfor %}</ul>
+    </div>
+  </div>
+</header>
+<section class="block">
+  <div class="wrap post-grid">
+    <aside class="post-side">
+      {% if other_href %}<p class="lang-note" lang="{{ other_lang }}">🌐 <a href="{{ other_href }}" hreflang="{{ other_lang }}">{{ other_note }} →</a></p>{% endif %}
+      {% if toc %}
+      <nav class="px-box side-box toc" aria-label="{{ T.toc }}">
+        <h2>{{ T.toc }}</h2>
+        <ol>{% for h in toc %}<li><a href="#{{ h.slug }}">{{ h.text }}</a></li>{% endfor %}</ol>
+      </nav>
+      {% endif %}
+    </aside>
+    <div class="post-main">
+    {% if cover %}<img class="cover" src="{{ cover }}" alt="" width="1600" height="900" fetchpriority="high">{% endif %}
+    <article class="prose" lang="{{ lang }}">{{ html|safe }}</article>
+    <div class="share" style="margin-top:44px">
+      <span>{{ T.share }}</span>
+      <a href="{{ share_x }}" target="_blank" rel="noopener">{{ T.shareX }}</a>
+      <a href="{{ share_li }}" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" data-copy="{{ link }}" data-done="{{ T.copied }}" data-sel="{{ T.selected }}">{{ T.copyLink }}</button>
+    </div>
+    <nav class="pager" aria-label="{{ T.blogTitle }}">
+      {% if prev %}<a href="{{ prev.href }}"><small>{{ T.prev }}</small>{{ prev.title }}</a>{% endif %}
+      {% if next %}<a class="next" href="{{ next.href }}"><small>{{ T.next }}</small>{{ next.title }}</a>{% endif %}
+    </nav>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{{ vite("resources/js/post.ts") }}{% endblock %}

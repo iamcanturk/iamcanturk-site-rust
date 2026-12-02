@@ -1,0 +1,35 @@
+[package]
+name = "iamcanturk-site"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+license = "MIT"
+
+[lib]
+name = "app"
+
+[dependencies]
+axum = { version = "0.8", default-features = false }
+image = { version = "0.25", default-features = false, features = ["webp", "jpeg", "png", "gif"] }
+imagesize = "0.15"
+jiff = { version = "1", features = ["serde"] }
+laravel-rust = { version = "=0.1.4", default-features = false, features = ["minijinja"] }
+mimalloc = "0.1"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml = "0.9"
+syntect = { version = "5", default-features = false, features = ["default-syntaxes", "regex-fancy", "html"] }
+tracing = "0.1"
+tokio = { version = "1", features = ["fs", "macros"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dev-dependencies]
+jiff = "1"

@@ -1,0 +1,15 @@
+/target
+/node_modules
+/.vite
+/public/_astro
+.env
+/.cargo/config.local.toml
+/storage/logs/*
+!/storage/logs/.gitkeep
+.DS_Store
+/public/build
+/public/hot
+/public/shorts/*.mp4
+/public/shorts/*.jpg
+# seo_son çalışırken üretilen paylaşım JPG’leri (webp kapaklardan)
+/public/og/yazilar-*.jpg

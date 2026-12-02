@@ -1,0 +1,64 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{% set btns %}<div class="btns" style="margin-top:22px"><a class="btn" href="{{ cv }}">{{ T.cv }}</a><a class="btn ghost" href="{{ contact }}">{{ T.writeMe }}</a></div>{% endset %}
+{{ ui.page_head(T.aboutKicker, T.aboutTitle, T.aboutText, pose="wave", bg="oda", extra=btns) }}
+
+<section class="block" data-buddy="reading" data-say="{% if lang == 'tr' %}Hikâye bir staj ile başladı.{% else %}It all started with an internship.{% endif %}">
+  <div class="wrap narrow prose">
+    <figure class="portrait"><img src="/img/foto/can-turk.webp" alt="{% if lang == 'tr' %}Can Türk'ün portre fotoğrafı{% else %}Portrait photo of Can Türk{% endif %}" width="400" height="400" loading="lazy"><figcaption>{% if lang == 'tr' %}Gerçek hali. Maskotun ilham kaynağı.{% else %}The real one. The mascot's inspiration.{% endif %}</figcaption></figure>
+    {% for p in story %}<p>{{ p|safe }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="block band" data-buddy="laptop" data-say="{% if lang == 'tr' %}Üç alan, tek kişi.{% else %}Three fields, one person.{% endif %}">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>{{ A.skillsTitle }}</h2></div>
+    <div class="skills">
+      {% for y in A.skills %}<div class="px-box"><div class="bar"><i></i><i></i><i></i><span>~/{{ y.h|lower }}</span></div><h3>{{ y.h }}</h3><ul class="tags">{% for x in y.tags %}<li><span>{{ x }}</span></li>{% endfor %}</ul></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" data-buddy="desk_monitor" data-say="{% if lang == 'tr' %}Yeşil yanıp sönenler hâlâ devam ediyor.{% else %}The blinking green ones are ongoing.{% endif %}">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>{{ A.expTitle }}</h2><p>{{ A.expText }}</p></div>
+    <ol class="timeline">
+      {% for x in A.jobs %}
+      <li{% if x.now %} class="now"{% endif %}>
+        <time>{{ x.t }}</time>
+        <h3>{{ x.rol }}</h3>
+        <div class="where">{{ x.yer }}</div>
+        {% for p in x.p %}<p>{{ p }}</p>{% endfor %}
+        {% if x.ul %}<ul>{% for u in x.ul %}<li>{{ u }}</li>{% endfor %}</ul>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{% macro rows(list) %}<ul class="mini-list">{% for x in list %}<li><time>{{ x.t }}</time><div><b>{{ x.b }}</b><span>{{ x.s|default("") }}</span></div></li>{% endfor %}</ul>{% endmacro %}
+<section class="block band" data-buddy="thinking" data-say="{% if lang == 'tr' %}Okul, sertifika, etkinlik. Hepsi bir yere çıktı.{% else %}School, certificates, events. They all led somewhere.{% endif %}">
+  <div class="wrap grid-2">
+    <div>
+      <div class="sec-head"><span class="no">03</span><h2>{{ A.eduTitle }}</h2></div>
+      {{ rows(A.edu) }}
+      <div class="sec-head" style="margin-top:44px"><span class="no">04</span><h2>{{ A.certTitle }}</h2></div>
+      {{ rows(A.certs) }}
+    </div>
+    <div>
+      <div class="sec-head"><span class="no">05</span><h2>{{ A.eventsTitle }}</h2><p>{{ A.eventsText }}</p></div>
+      {{ rows(A.events) }}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sss" data-buddy="thinking" data-say="{% if lang == 'tr' %}Kısa cevaplar, aklına takılan bir şey varsa.{% else %}Short answers, in case you were wondering.{% endif %}">
+  <div class="wrap narrow">
+    <div class="sec-head"><span class="no">06</span><h2>{% if lang == 'tr' %}Sık sorulanlar{% else %}FAQ{% endif %}</h2></div>
+    <div class="faq">
+      {% for x in faq %}<details{% if loop.first %} open{% endif %}><summary>{{ x.q }}</summary><p>{{ x.a|safe }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="{{ T.htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ m.full_title }}</title>
+  <meta name="description" content="{{ m.desc }}">
+  <link rel="canonical" href="{{ m.canonical }}">
+  <meta name="robots" content="{% if m.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
+  {% if m.alt_tr %}<link rel="alternate" hreflang="tr" href="{{ m.alt_tr }}">{% endif %}
+  {% if m.alt_en %}<link rel="alternate" hreflang="en" href="{{ m.alt_en }}">{% endif %}
+  {% if m.alt_tr and m.alt_en %}<link rel="alternate" hreflang="x-default" href="{{ m.alt_tr }}">{% endif %}
+  {% if m.md %}<link rel="alternate" type="text/markdown" href="{{ m.md }}" title="Markdown">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="iamcanturk.dev · {{ T.nav.blog }}" href="{{ m.rss }}">
+  <link rel="author" href="{{ m.llms }}" type="text/plain">
+  <meta name="author" content="Can Türk">
+  <meta property="og:site_name" content="iamcanturk.dev">
+  <meta property="og:type" content="{{ m.og_type }}">
+  <meta property="og:title" content="{{ m.full_title }}">
+  <meta property="og:description" content="{{ m.desc }}">
+  <meta property="og:url" content="{{ m.canonical }}">
+  <meta property="og:image" content="{{ m.image }}">
+  <meta property="og:image:alt" content="{{ m.image_alt }}">
+  <meta property="og:locale" content="{{ T.locale }}">
+  <meta property="og:locale:alternate" content="{{ TO.locale }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@iamcanturk">
+  <meta name="twitter:creator" content="@iamcanturk">
+  <meta name="twitter:image:alt" content="{{ m.image_alt }}">
+  <meta name="theme-color" content="#0b0d18" id="theme-color">
+  <meta name="color-scheme" content="dark light">
+  {#- Tema ilk boyamadan önce seçilir (yanıp sönme olmasın): kayıtlı tercih, yoksa sistem ayarı #}
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;try{if(sessionStorage.getItem("piksel"))document.documentElement.classList.add("pg")}catch(e){}var m=document.getElementById("theme-color");if(m)m.content=t==="light"?"#f4efe2":"#0b0d18"})();</script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/tiny5.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/gf/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {% if m.preload %}<link rel="preload" as="image" href="{{ m.preload }}" fetchpriority="high">{% endif %}
+  <script type="application/ld+json">{{ m.ld|safe }}</script>
+  {#- Google Analytics 4 (G-ER6E7B3BR5; eski WordPress'teki Site Kit mülkü 514945279) #}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ER6E7B3BR5"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ER6E7B3BR5");</script>
+  {{ vite("resources/css/site.css") }}
+  {{ m.head|safe }}
+  {% block head %}{% endblock %}
+</head>
+<body data-accent="{{ m.accent }}"{% if m.bare %} class="bare"{% endif %}>
+  <a class="skip" href="#icerik">{{ T.skip }}</a>
+  {% if not m.bare %}
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="{{ m.home }}" aria-label="iamcanturk.dev"><span class="sq" aria-hidden="true"></span><span>iamcanturk<b>.dev</b></span></a>
+      <nav class="links" id="links" aria-label="{% if lang == 'tr' %}Ana menü{% else %}Main menu{% endif %}">
+        <span class="sheet-head" aria-hidden="true">~/menu</span>
+        {% for n in m.nav %}<a href="{{ n.href }}"{% if n.current %} aria-current="page"{% endif %}>{{ n.name }}</a>{% endfor %}
+      </nav>
+      <div class="tools">
+        <a class="tool lang" href="{{ m.switch_href }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ T.switchLabel }}" aria-label="{{ T.switchLabel }}">{{ TO.short }}</a>
+        <button class="tool theme-btn" id="theme" type="button" data-light="{{ T.theme.light }}" data-dark="{{ T.theme.dark }}" aria-label="{{ T.theme.light }}" title="{{ T.theme.light }}">
+          <svg class="moon" viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h3v1H4v1H3v4h1v1h2v1H3V7H2V6H1V2h1V1h1z"></path></svg>
+          <svg class="sun" viewBox="0 0 8 8" aria-hidden="true"><path d="M3 0h2v1H3zM0 3h1v2H0zm7 0h1v2H7zM3 7h2v1H3zM2 2h4v4H2zM1 1h1v1H1zm5 0h1v1H6zM1 6h1v1H1zm5 0h1v1H6z"></path></svg>
+        </button>
+        <button class="tool" id="sound" type="button" aria-pressed="false" title="{{ T.soundTitle }}" data-on="{{ T.soundOn }}" data-off="{{ T.sound }}">{{ T.sound }}</button>
+      </div>
+    </div>
+    <div class="xp" aria-hidden="true"><i id="xp"></i></div>
+    <div class="xp-label" id="xp-label" aria-hidden="true">{{ T.levelUp }}</div>
+  </header>
+  {% endif %}
+
+  <main id="icerik">
+    {% block main %}{% endblock %}
+  </main>
+
+  {% if not m.bare %}
+  <div class="floor-strip" aria-hidden="true"></div>
+  <footer class="site">
+    <div class="wrap">
+      <nav aria-label="{% if lang == 'tr' %}Site haritası{% else %}Sitemap{% endif %}">
+        {% for n in m.nav %}<a href="{{ n.href }}">{{ n.name }}</a>{% endfor %}
+      </nav>
+      <nav aria-label="{% if lang == 'tr' %}Sosyal{% else %}Social{% endif %}">
+        {% for s in m.social %}<a href="{{ s.url }}" rel="me noopener" target="_blank">{{ s.name }}</a>{% endfor %}
+        <a href="{{ m.links }}">{{ T.links.title }}</a>
+        <a href="{{ m.rss }}">RSS</a>
+        <a href="{{ m.llms }}">llms.txt</a>
+        <a href="{{ m.switch_href }}" hreflang="{{ other }}">{{ T.switchTo }}</a>
+      </nav>
+      <p class="fine">© {{ m.year }} Can Türk · {{ T.built }} · <span>{{ T.footer|safe }}</span></p>
+      {#- Honeypot: insanlar görmez, robots.txt'de yasak; sadece kuralları yok sayan botlar tıklar #}
+      <a href="/yonetim/" class="sr" tabindex="-1" aria-hidden="true" rel="nofollow">yönetim paneli</a>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="{% if lang == 'tr' %}Hızlı menü{% else %}Quick menu{% endif %}">
+    {% for t in m.tabs %}<a href="{{ t.href }}"{% if t.current %} aria-current="page"{% endif %}>
+      {%- if t.key == "home" %}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-2v6H9v-4H7v4H3V9H1V7h1V6h1V5h1V4h1V3h1V2h1z"></path></svg>
+      {%- elif t.key == "blog" %}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h5v1h1v1h2V3h1V2h5v11h-5v1H9v1H7v-1H6v-1H1zm2 2v7h3v1h1V5H6V4zm10 0h-3v1H9v7h1v-1h3z"></path></svg>
+      {%- elif t.key == "shorts" %}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zm2 2v8h8V4zm2 1h1v1h1v1h1v2H8v1H7v1H6z"></path></svg>
+      {%- else %}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v2h2v10H2V4h2zm0 4v6h8V6zm2 1h4v2H6z"></path></svg>
+      {%- endif %}{{ T.tab[t.key] }}</a>{% endfor %}
+    <button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="{{ T.menuOpen }}" data-open="{{ T.menuOpen }}" data-close="{{ T.menuClose }}">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zm0 4h12v2H2zm0 4h12v2H2z"></path></svg>{{ T.tab.more }}
+    </button>
+  </nav>
+  {% endif %}
+
+  {% if m.buddy %}
+  <div class="buddy hidden" id="buddy" data-pose="{{ m.buddy.pose }}" aria-live="polite">
+    <div class="say"><span id="buddy-say">{{ m.buddy.say }}</span><button type="button" id="buddy-close" aria-label="{{ T.buddyClose }}">×</button></div>
+    <img id="buddy-img" src="/img/{{ m.buddy.pose }}.webp" alt="" width="120" height="200">
+  </div>
+  {% endif %}
+
+  <div class="intruder" id="intruder" aria-hidden="true">
+    <div class="msg red"><small>{{ T.system }}</small>{{ T.sudo }}</div>
+    <img src="/img/hacker_laptop.webp" alt="" loading="lazy">
+  </div>
+
+  {#- Oyun ve sayfalar için pixel bug çizimleri (Astro'daki BUGS tablosunun çıktısı) #}
+  {% include "components.bug-symbols" %}
+
+  {{ vite("resources/js/base.ts") }}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

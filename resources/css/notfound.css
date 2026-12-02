@@ -1,0 +1,9 @@
+.lost { position: relative; overflow: hidden; min-height: calc(100dvh - var(--nav-h) - var(--tab-h)); display: grid; align-items: center; padding-block: 40px 60px; }
+.lost .wrap { position: relative; z-index: 3; text-align: center; pointer-events: none; }
+.lost a, .lost button { pointer-events: auto; }
+.lost .big { font: clamp(120px, 26vw, 240px)/0.9 var(--font-term); color: var(--blue); text-shadow: 8px 8px 0 var(--blue-d); }
+.lost h1 { font-size: clamp(26px, 4vw, 40px); margin: 16px 0 10px; }
+.lost p { color: var(--soft); margin: 0 auto 20px; max-width: 46ch; }
+.lost .lscore { display: inline-block; font: 21px var(--font-term); padding: 2px 12px; border: 3px solid var(--line); background: var(--panel); color: var(--ink); }
+.lost .lscore.win { border-color: var(--green); color: var(--green); }
+.lost.playing .wrap { opacity: .2; }

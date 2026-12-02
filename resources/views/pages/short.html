@@ -1,0 +1,81 @@
+{#- src/views/ShortDetail.astro: Pixel Shorts bölüm sayfası. Video Instagram gönderisinden gömülür, tıklayınca yüklenir. -#}
+{% extends "layouts.base" %}
+{% block head %}{{ vite("resources/css/short.css") }}{% endblock %}
+{% block main %}
+  <section class="block">
+    <div class="wrap detail flip">
+      <aside>
+        {% if ig %}
+          <div class="ig-wrap" data-ig="{{ ig }}">
+            <button type="button" class="ig-facade" data-ig-load>
+              {% if s.poster %}<img src="{{ s.poster }}" alt="{{ s.title }}" width="540" height="960" loading="eager" fetchpriority="high">{% endif %}
+              <span class="ig-play" aria-hidden="true">▶</span>
+              <span class="ig-cta">{{ T.loadEmbed }}</span>
+            </button>
+            <p class="ig-note">{{ T.embedNote }} <a href="{{ ig }}" rel="noopener" target="_blank">{{ T.watchIg }}</a></p>
+          </div>
+        {% else %}
+          <div class="phone">
+            {% if s.poster and not anma %}<img src="{{ s.poster }}" alt="" width="540" height="960" loading="lazy">{% endif %}
+            <div class="soon" style="{% if s.poster and not anma %}background:linear-gradient(180deg,transparent 55%,rgba(11,13,24,.95));align-content:end;padding-bottom:26px{% endif %}">
+              {% if not s.poster or anma %}<img src="{% if anma %}/img/front.webp{% else %}/img/point_viewer.webp{% endif %}" alt="" width="110" height="182">{% endif %}
+              <span class="kicker">{% if anma %}{{ T.respect }}{% else %}{{ T.igSoon }}{% endif %}</span>
+            </div>
+          </div>
+        {% endif %}
+        {% if T.videoLang and ig %}<p style="margin:0;color:var(--muted);font-size:14px;text-align:center">{{ T.videoLang }}</p>{% endif %}
+        {% if links %}
+          <div class="share" style="justify-content:center">
+            <span>{{ T.watchOn }}</span>
+            {% if links.x %}<a href="{{ links.x }}" rel="noopener" target="_blank">X</a>{% endif %}
+            {% if links.instagram %}<a href="{{ links.instagram }}" rel="noopener" target="_blank">Instagram</a>{% endif %}
+            {% if links.tiktok %}<a href="{{ links.tiktok }}" rel="noopener" target="_blank">TikTok</a>{% endif %}
+          </div>
+        {% endif %}
+        <div class="share" style="justify-content:center">
+          <a href="{{ share_x }}" target="_blank" rel="noopener">{{ T.shareX }}</a>
+          <button type="button" data-copy="{{ link }}" data-done="{{ T.copied }}" data-sel="{{ T.selected }}">{{ T.copyLink }}</button>
+        </div>
+      </aside>
+      <div>
+        <nav class="crumbs" aria-label="breadcrumb"><a href="{{ shorts_href }}">Pixel Shorts</a> / #{{ s.no2 }}</nav>
+        <div class="kicker" style="margin-top:12px">{{ s.kind }} · {{ s.long }}</div>
+        <h1 style="font-size:clamp(32px,5vw,52px);line-height:1.05;margin:8px 0 12px;text-shadow:4px 4px 0 var(--acc-d)">{{ s.title_html|safe }}</h1>
+        <p style="font-size:20px;color:var(--soft);margin:0 0 8px">{{ x.hook }}</p>
+        {% if x.desc %}<p style="color:var(--muted);margin:0">{{ x.desc }}</p>{% endif %}
+        {% if x.ozet %}
+          <section class="ozet" aria-labelledby="kisaca">
+            <h2 id="kisaca" class="kicker">{{ T.inShort }}</h2>
+            <p>{{ x.ozet }}</p>
+          </section>
+        {% endif %}
+
+        {% if metin %}
+          <article class="prose" style="margin-top:34px">
+            <h2 style="margin-top:0">{{ T.transcript }}</h2>
+            <p>{{ metin }}</p>
+            {% if x.why %}<blockquote><p style="margin:0">{{ x.why }}</p></blockquote>{% endif %}
+          </article>
+        {% elif x.why %}
+          <blockquote class="prose" style="margin:22px 0 0;font-size:16px"><p style="margin:0">{{ x.why }}</p></blockquote>
+        {% endif %}
+
+        {% if x.checklist %}
+          <div class="px-box" style="margin-top:36px">
+            <div class="bar"><i></i><i></i><i></i><span>{{ T.checkFile }}</span></div>
+            <div class="side-box">
+              <h2>{{ T.checkTitle }}</h2>
+              <ul class="checks" data-checks="{{ s.id }}">{% for c in x.checklist %}<li><label><input type="checkbox" class="sr" data-i="{{ loop.index0 }}">{{ c }}</label></li>{% endfor %}</ul>
+            </div>
+          </div>
+        {% endif %}
+
+        <nav class="pager" aria-label="Pixel Shorts">
+          {% if prev %}<a href="{{ prev.href }}"><small>{{ T.prevEp }}</small><span>{{ prev.title_html|safe }}</span></a>{% endif %}
+          {% if next %}<a class="next" href="{{ next.href }}"><small>{{ T.nextEp }}</small><span>{{ next.title_html|safe }}</span></a>{% endif %}
+        </nav>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}{{ vite("resources/js/short.ts") }}{% endblock %}

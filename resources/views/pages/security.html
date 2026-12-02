@@ -1,0 +1,31 @@
+{% extends "layouts.base" %}
+{% import "components.ui" as ui %}
+{% block main %}
+{{ ui.page_head(T.secKicker, T.secTitle, T.secText, pose="magnify", bg="soc") }}
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{ T.secFound }}</h2><p>{{ count }}</p></div>
+    <div class="soc-duvari dark-island">
+      <p class="duvar-etiket"><span class="led" aria-hidden="true"></span>{% if lang == "tr" %}SOC · canlı izleme{% else %}SOC · live monitoring{% endif %}</p>
+      <div class="grid-2">{% for c in cves %}{{ ui.cve_card(c, T) }}{% endfor %}</div>
+    </div>
+  </div>
+</section>
+<section class="block band" data-buddy="shield" data-say="{% if lang == 'tr' %}Önce üretici, sonra herkes.{% else %}Vendor first, then everyone.{% endif %}">
+  <div class="wrap grid-2">
+    <div>
+      <div class="sec-head"><h2>{{ T.secHow }}</h2></div>
+      <ol class="timeline">{% for st in T.secSteps %}<li><h3>{{ st[0] }}</h3><p>{{ st[1] }}</p></li>{% endfor %}</ol>
+    </div>
+    <div class="px-box" style="align-self:start">
+      <div class="bar"><i></i><i></i><i></i><span>security.txt</span></div>
+      <div class="term">
+        <div><span class="p">#</span> {{ txt0 }}</div>
+        <div>Contact: <a href="{{ contact }}">iamcanturk.dev{{ contact }}</a></div>
+        <div>Preferred-Languages: tr, en</div>
+        <div>{{ T.secTxt[1] }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

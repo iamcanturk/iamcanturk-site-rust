@@ -1,0 +1,460 @@
+{
+  "tr": {
+    "story": [
+      "Lisede bilgisayar bölümü okurken 2015'te Floteks'in IT departmanında staja girdim. İki ay boyunca kullanıcı sorunu çözdüm, Fortinet güvenlik duvarıyla uğraştım, sunucu odasında kablo döşedim. O yaz bu işi sevdiğimi anladım.",
+      "Yükseköğrenimime Uludağ Üniversitesi Bilgisayar Programcılığı ile başladım. UHAVK'ın (Uludağ Üniversitesi Havacılık Topluluğu) aktif bir üyesi olarak özellikle sportif havacılıkla ilgilendim.",
+      "Hem yamaç paraşütü sevdam hem de eğitimimi lisansa yükseltmek istediğim için Cumhuriyet Üniversitesi Yönetim Bilişim Sistemleri bölümüne geçiş yaptım. Bu süreçte CüSiber'i (Cumhuriyet Üniversitesi Siber Güvenlik Topluluğu) kurucu başkan yardımcısı olarak kurduk.",
+      "İki yıl içinde Sivas'ta ve Anadolu'da daha önce düzenlenmemiş eğitimlerin ve konferansların hayata geçmesine öncülük ettik: Linux 101, Keşif ve Bilgi Toplama eğitimleri, ardından beş konuşmacılı Siber Güvenlik Konferansı. Bu etkinliklerde hem organizatör hem katılımcıydım. Ulusal siber güvenlik ekosistemine yeni yüzler kattıktan sonra kulüpte inzivaya çekilip bayrağı yeni gelen arkadaşlara devrettim. Geriye güzel anılar, Hacktrick çıkartmaları, zirveler ve dostluklar kaldı.",
+      "Eğitimime bir süre ara verip 2019'da DLL Teknoloji'de web yazılım geliştirici olarak çalışmaya başladım. PHP ve Laravel ile kurumsal siteler, e-ticaret sistemleri, teklif takip yazılımı, CRM ve elektrik sayaçlarını uzaktan okuyan bir IoT paneli yazdım. Bir yıl içinde hem çok şey öğrendim hem de eksiklerimi gördüm.",
+      "Ekim 2020 ile Haziran 2022 arasında okula geri dönüp Yönetim Bilişim Sistemleri bölümünü onur öğrencisi derecesiyle bitirdim. Aynı dönemde Cisco'nun CyberOps Associate ve CCNA sertifikalarını aldım.",
+      "Mezun olur olmaz, 2022'de kendi şirketimi kurdum; 2024'te bu işleri Echomerce markası altında topladım. Müşteri projelerinde tek başıma çalıştığım için tasarımı da öğrenmek zorunda kaldım: logo, kurumsal kimlik, sosyal medya şablonu, reklam görseli. Sonradan bunun en çok işime yarayan beceri olduğunu fark ettim.",
+      "Kasım 2025'ten beri Kuark'ta Application Security Engineer olarak çalışıyorum. Kuark hayatımda bir dönüm noktası oldu; multidisipliner kişiliğimi yansıtabileceğim bir oyun alanı sağladı. Hem aktif olarak yazılım geliştirmede yer alıp hem de siber güvenlik tarafından kopmamak bana çok iyi geldi, gelmeye de devam ediyor.",
+      "**Bugün geldiğim yer şu:** bir projeye baktığımda sadece nasıl yazılacağını değil, nasıl görüneceğini ve nereden kırılacağını da aynı anda düşünebiliyorum. Üç ayrı kişiyle konuşmak yerine tek kişiyle konuşmak isteyenler için iyi bir seçenek oluyorum."
+    ],
+    "skillsTitle": "Neler yapıyorum?",
+    "skills": [
+      {
+        "h": "Yazılım",
+        "tags": [
+          "PHP",
+          "Laravel",
+          "TypeScript",
+          "Go",
+          "MySQL"
+        ]
+      },
+      {
+        "h": "Tasarım",
+        "tags": [
+          "Logo",
+          "Kurumsal kimlik",
+          "Sosyal medya",
+          "UI/UX"
+        ]
+      },
+      {
+        "h": "Güvenlik",
+        "tags": [
+          "OWASP Top 10",
+          "SANS 25",
+          "Pentest",
+          "Threat modeling"
+        ]
+      }
+    ],
+    "expTitle": "Deneyim",
+    "expText": "Yaptığım işler, yeniden eskiye.",
+    "jobs": [
+      {
+        "t": "Kas 2025 — devam ediyor",
+        "now": true,
+        "rol": "Application Security Engineer",
+        "yer": "Kuark · Tam zamanlı · Bursa, Türkiye (Hibrit)",
+        "p": [
+          "Backend geliştirme süreçlerine aktif katkı verirken uygulamaların güvenliğini sağlama, zafiyet değerlendirmesi yapma ve sistemleri saldırgan gözüyle inceleme sorumluluğunu da üstleniyorum. Rolüm klasik bir backend geliştiriciliğin çok ötesinde; yazılım geliştirme ile sürekli uygulama güvenliği iyileştirmesini birleştiren geniş ve güvenlik odaklı bir kapsama sahip."
+        ],
+        "ul": [
+          "Güvenli kod pratiklerine güçlü vurgu ile API, mikroservis ve backend modülleri geliştirmek",
+          "OWASP Top 10 ve SANS 25 çerçevesinde güvenlik değerlendirmeleri yürütmek",
+          "Düzenli Web/API sızma testleri yapmak ve sıkı güvenlik kontrolleri uygulamak",
+          "Zafiyetleri analiz edip önceliklendirmek, raporlamak ve giderme sürecinde geliştirme ekipleriyle birlikte çalışmak",
+          "Tehdit modelleme ve saldırı yüzeyi analiziyle saldırı yüzeyini daraltmak",
+          "SAST, DAST ve bağımlılık tarama araçlarını CI/CD hatlarına entegre etmek",
+          "OAuth2, JWT, RBAC ve MFA gibi modern kimlik doğrulama/yetkilendirme mekanizmalarını uygulamak",
+          "Red Team bakış açısıyla kavram kanıtı (PoC) exploit geliştirmek, bypass tekniklerini test etmek ve sistem dayanıklılığını ölçmek",
+          "Log yönetimi, güvenlik izleme ve olay müdahale faaliyetlerini desteklemek"
+        ]
+      },
+      {
+        "t": "Ara 2024 — devam ediyor",
+        "now": true,
+        "rol": "Kurucu Ortak & Dijital Çözümler Danışmanı",
+        "yer": "Echomerce · Tam zamanlı · Türkiye",
+        "p": [
+          "Aralık 2024'te serbest çalışmalarımı Echomerce markası altında topladım. Echomerce; yazılım geliştirme, e-ticaret çözümleri, dijital pazarlama ve reklam yönetimi alanlarına odaklanıyor ve her müşterinin ihtiyacına göre özel çözümler üretiyoruz.",
+          "Yıllara dayanan iş yönetimi deneyimimizi, müşterilerimizi başarıya taşıyan akıllı ve etkili stratejilere dönüştürüyoruz. Echomerce bizim için yalnızca bir marka adı değil; dijital çözümlerde mükemmellik vizyonumuzun ve güvene dayalı iş ortaklığı anlayışımızın karşılığı."
+        ]
+      },
+      {
+        "t": "Haz 2022 — devam ediyor",
+        "now": true,
+        "rol": "Serbest Web Geliştirici",
+        "yer": "Yusuf Can TÜRK · Serbest · Bursa, Türkiye (Uzaktan)",
+        "p": [
+          "Haziran 2022'de kendi şahsi şirketimi kurarak serbest çalışmaya başladım. Bu kararın arkasında yıllar içinde edindiğim sektörel deneyim ve iş yönetimi bilgisi vardı. Kendi işimi yönetmek, müşterilerime daha iyi hizmet verme ve kendimi sürekli geliştirme özgürlüğü sağladı."
+        ]
+      },
+      {
+        "t": "May 2025 — Kas 2025",
+        "rol": "Dijital Pazarlama Danışmanı",
+        "yer": "Zai Bodrum · Yarı zamanlı · Bodrum, Muğla (Uzaktan)",
+        "p": [
+          "Zai Bodrum için stratejik planlama, içerik yönetimi ve reklam kampanyalarının optimizasyonu yoluyla markanın dijital varlığını güçlendirdim. Sosyal medya ve web sitesi yönetiminde verdiğim uzaktan destek, markanın büyümesine doğrudan katkı sağladı."
+        ]
+      },
+      {
+        "t": "Tem 2023 — Ara 2024",
+        "rol": "Web Geliştirici",
+        "yer": "CC Holding · Tam zamanlı · Bursa, Türkiye (Ofis)",
+        "p": [
+          "Kurumsal web projeleri ve iç sistemler üzerinde tam zamanlı geliştirici olarak çalıştım."
+        ]
+      },
+      {
+        "t": "Kas 2019 — Eki 2020",
+        "rol": "Web Yazılım Geliştirici",
+        "yer": "DLL Teknoloji A.Ş. · Tam zamanlı · Türkiye",
+        "p": [
+          "PHP, Laravel, HTML5, CSS, JavaScript, jQuery, Vue.js ve Bootstrap teknolojileriyle hem iç hem dış müşteri çözümlerinde aktif rol aldım. Kurumsal web siteleri, e-ticaret siteleri ve özel yazılım geliştirmelerinin yanı sıra teklif takip sistemi ve müşteri ilişkileri yönetimi (CRM) gibi iç projelere; ayrıca elektrik tüketim ölçümlerini otomatikleştiren IoT projelerine katkı verdim."
+        ]
+      },
+      {
+        "t": "Haz 2015 — Tem 2015",
+        "rol": "Bilgi Teknolojileri Stajyeri",
+        "yer": "Floteks A.Ş. · Stajyer · Türkiye",
+        "p": [
+          "Lise stajımı Floteks A.Ş. Bilgi Teknolojileri departmanında tamamladım. Kullanıcı sorunlarının çözümü, Fortinet ürünleriyle güvenlik duvarı yönetimi, sunucu ve ağ yönetimi konularında çalıştım; sektörde kullanılan araç ve teknolojilere dair pratik deneyim kazandım."
+        ]
+      }
+    ],
+    "eduTitle": "Eğitim",
+    "edu": [
+      {
+        "t": "2017 — 2022",
+        "b": "Yönetim Bilişim Sistemleri · Lisans",
+        "s": "Sivas Cumhuriyet Üniversitesi · Onur öğrencisi olarak mezun oldum. CüSiber kurucu başkan yardımcısı; eğitimler ve konferanslar düzenledik."
+      },
+      {
+        "t": "2020 — 2023",
+        "b": "Web Tasarımı ve Kodlama · Önlisans",
+        "s": "Anadolu Üniversitesi Açık Öğretim Fakültesi"
+      },
+      {
+        "t": "2016 — 2018",
+        "b": "Bilgisayar Programcılığı · Önlisans",
+        "s": "Uludağ Üniversitesi · UHAVK aktif üyesi; sportif havacılıkla ilgilendim."
+      }
+    ],
+    "certTitle": "Sertifikalar",
+    "certs": [
+      {
+        "t": "Tem 2022",
+        "b": "İleri Girişimcilik Eğitimi",
+        "s": "KOSGEB"
+      },
+      {
+        "t": "Tem 2022",
+        "b": "Geleneksel Girişimcilik Eğitimi",
+        "s": "KOSGEB"
+      },
+      {
+        "t": "Şub 2022",
+        "b": "CyberOps Associate",
+        "s": "Cisco · SOC analistliği temelleri: izleme, olay müdahalesi ve tehdit analizi"
+      },
+      {
+        "t": "Oca 2022",
+        "b": "CCNA: Introduction to Networks",
+        "s": "Cisco"
+      },
+      {
+        "t": "Kas 2021",
+        "b": "NDG Linux Unhatched",
+        "s": "Cisco Networking Academy"
+      },
+      {
+        "t": "Eki 2021",
+        "b": "Introduction to Cybersecurity",
+        "s": "Cisco"
+      },
+      {
+        "t": "Eyl 2021",
+        "b": "İngilizce · Pre Intermediate / B1",
+        "s": "YDS Academy"
+      },
+      {
+        "t": "Şub 2020",
+        "b": "Laravel ile Web Sitesi Kurma",
+        "s": "İstanbul İşletme Enstitüsü · Yeterlilik kimliği: 0902010290022"
+      }
+    ],
+    "eventsTitle": "Konferanslar ve eğitimler",
+    "eventsText": "Bir kısmına katılımcı, bir kısmına organizatör olarak dahil oldum.",
+    "events": [
+      {
+        "t": "2024",
+        "b": "Hacktrick 2024",
+        "s": "Katılımcı · BTK, Ankara"
+      },
+      {
+        "t": "2022",
+        "b": "Hacktrick 2022",
+        "s": "Katılımcı · BTK, Ankara"
+      },
+      {
+        "t": "2018",
+        "b": "Hacktrick'18",
+        "s": "Katılımcı · BTK, Ankara"
+      },
+      {
+        "t": "2017",
+        "b": "Hacktrick'17",
+        "s": "Katılımcı · BTK, Ankara"
+      },
+      {
+        "t": "2017",
+        "b": "Cezeri Siber Güvenlik Akademisi",
+        "s": "Katılımcı"
+      },
+      {
+        "t": "4 Ara 2017",
+        "b": "CüSiber Siber Güvenlik Konferansı",
+        "s": "Organizatör & katılımcı · Cumhuriyet Üniversitesi, Sivas. Beş konuşmacılı tam günlük konferans: Uygulamalı Bilgi Güvenliği Farkındalığı (İsmail Saygılı), Siber Güvenlikte Kariyer (Ertuğrul Başaranoğlu), Arama Motorlarında Ayak İzlerimiz (Hamza Şamlıoğlu), PowerShell ve Client Side Saldırılar (Halil Dalabasmaz), MS-SQL'in 50 Tonu (Eyüp Çelik)."
+      },
+      {
+        "t": "9-10 Ara 2017",
+        "b": "Siber Güvenliğe Giriş & Zararlı Yazılım ve Kriptoloji",
+        "s": "Organizatör & katılımcı · CüSiber, Sivas. İki günlük eğitim: Siber Güvenliğe Giriş (Fatih Mehmet Dişçioğlu), Zararlı Yazılım ve Kriptoloji (Kağan Işıldak)."
+      },
+      {
+        "t": "24 Kas 2017",
+        "b": "Keşif ve Bilgi Toplama Eğitimi",
+        "s": "Organizatör & katılımcı · CüSiber, Sivas"
+      },
+      {
+        "t": "14-15 Eki 2017",
+        "b": "Linux 101 Eğitimi",
+        "s": "Organizatör & katılımcı · CüSiber, Sivas"
+      }
+    ]
+  },
+  "en": {
+    "story": [
+      "While studying computing in high school, I joined the IT department at Floteks as an intern in 2015. For two months I fixed user problems, worked with a Fortinet firewall and ran cables in the server room. That summer I understood I liked this work.",
+      "I began higher education in Computer Programming at Uludağ University, where I was an active member of UHAVK (the university aviation society) with a particular interest in air sports.",
+      "Both my love of paragliding and my wish to upgrade to a bachelor's degree took me to Management Information Systems at Cumhuriyet University. During that time we founded CüSiber (the university cyber security society), where I served as co-founding vice president.",
+      "Within two years we led trainings and conferences that had never been held in Sivas or across Anatolia before: Linux 101, reconnaissance and information gathering workshops, then a cyber security conference with five speakers. I was both organiser and participant at these events. After bringing new faces into the national cyber security ecosystem, I stepped back and handed the flag to newcomers. What remains are good memories, Hacktrick stickers, summits and friendships.",
+      "I paused my studies and started as a web developer at DLL Teknoloji in 2019. With PHP and Laravel I built corporate sites, e-commerce systems, a proposal tracking tool, a CRM and an IoT dashboard that read electricity meters remotely. Within a year I learned a great deal and also saw what I was missing.",
+      "Between October 2020 and June 2022 I returned to university and graduated from Management Information Systems as an honours student. In the same period I earned Cisco CyberOps Associate and CCNA certifications.",
+      "As soon as I graduated I founded my own company in 2022, and in 2024 I brought that work together under the Echomerce brand. Working alone on client projects forced me to learn design too: logos, brand identity, social media templates, ad creatives. It turned out to be the most useful skill I picked up.",
+      "Since November 2025 I have been an Application Security Engineer at Kuark. Kuark became a turning point for me; it gave me a playground where I can express my multidisciplinary side. Staying active in software development while never drifting away from security has done me a lot of good, and still does.",
+      "**Where that leaves me:** when I look at a project I can think about how it will be built, how it will look and where it will break — all at once. For people who would rather talk to one person instead of three, that turns out to be useful."
+    ],
+    "skillsTitle": "What I do",
+    "skills": [
+      {
+        "h": "Software",
+        "tags": [
+          "PHP",
+          "Laravel",
+          "TypeScript",
+          "Go",
+          "MySQL"
+        ]
+      },
+      {
+        "h": "Design",
+        "tags": [
+          "Logo",
+          "Brand identity",
+          "Social media",
+          "UI/UX"
+        ]
+      },
+      {
+        "h": "Security",
+        "tags": [
+          "OWASP Top 10",
+          "SANS 25",
+          "Pentest",
+          "Threat modeling"
+        ]
+      }
+    ],
+    "expTitle": "Experience",
+    "expText": "What I've worked on, newest first.",
+    "jobs": [
+      {
+        "t": "Nov 2025 — present",
+        "now": true,
+        "rol": "Application Security Engineer",
+        "yer": "Kuark · Full-time · Bursa, Türkiye (Hybrid)",
+        "p": [
+          "I actively contribute to backend development while also taking responsibility for securing applications, performing vulnerability assessments and evaluating systems from an attacker's perspective. My role goes far beyond a traditional backend developer position: it combines software development with continuous application security improvement."
+        ],
+        "ul": [
+          "Developing APIs, microservices and backend modules with a strong emphasis on secure coding practices",
+          "Conducting security assessments aligned with OWASP Top 10 and SANS 25",
+          "Performing regular Web/API penetration tests and enforcing strict security controls",
+          "Analyzing, prioritizing and reporting vulnerabilities, collaborating with development teams for remediation",
+          "Reducing the attack surface through threat modeling and attack surface analysis",
+          "Integrating SAST, DAST and dependency scanning tools into CI/CD pipelines",
+          "Implementing modern authentication and authorization mechanisms such as OAuth2, JWT, RBAC and MFA",
+          "Using a Red Team mindset to develop proof-of-concept exploits, test bypass techniques and evaluate system resilience",
+          "Supporting log management, security monitoring and incident response activities"
+        ]
+      },
+      {
+        "t": "Dec 2024 — present",
+        "now": true,
+        "rol": "Co-Founder & Digital Solutions Consultant",
+        "yer": "Echomerce · Full-time · Türkiye",
+        "p": [
+          "In December 2024 I brought my freelance work together under the Echomerce brand. Echomerce focuses on software development, e-commerce solutions, digital marketing and advertising management, building custom solutions around each client's specific needs.",
+          "We turn years of business management experience into smart, effective strategies that help clients succeed. Echomerce is not just a brand name; it represents our vision for excellence in digital solutions and a partnership built on trust."
+        ]
+      },
+      {
+        "t": "Jun 2022 — present",
+        "now": true,
+        "rol": "Freelance Web Developer",
+        "yer": "Yusuf Can TÜRK · Self-employed · Bursa, Türkiye (Remote)",
+        "p": [
+          "In June 2022 I founded my own company and started taking on freelance work, based on the industry and business management experience I had built up over the years. Running my own business gave me the freedom to serve clients better and to keep developing myself."
+        ]
+      },
+      {
+        "t": "May 2025 — Nov 2025",
+        "rol": "Digital Marketing Consultant",
+        "yer": "Zai Bodrum · Part-time · Bodrum, Muğla (Remote)",
+        "p": [
+          "For Zai Bodrum I strengthened the brand's digital presence through strategic planning, content management and optimisation of advertising campaigns. My remote support in social media and website management contributed directly to the brand's growth."
+        ]
+      },
+      {
+        "t": "Jul 2023 — Dec 2024",
+        "rol": "Web Developer",
+        "yer": "CC Holding · Full-time · Bursa, Türkiye (On-site)",
+        "p": [
+          "Worked full-time as a developer on corporate web projects and internal systems."
+        ]
+      },
+      {
+        "t": "Nov 2019 — Oct 2020",
+        "rol": "Web Software Developer",
+        "yer": "DLL Teknoloji A.Ş. · Full-time · Türkiye",
+        "p": [
+          "Worked with PHP, Laravel, HTML5, CSS, JavaScript, jQuery, Vue.js and Bootstrap on both internal and external client solutions: corporate websites, e-commerce sites and custom software, plus internal projects such as a proposal tracking system and a CRM, and IoT projects automating electricity consumption measurement."
+        ]
+      },
+      {
+        "t": "Jun 2015 — Jul 2015",
+        "rol": "Information Technology Intern",
+        "yer": "Floteks A.Ş. · Intern · Türkiye",
+        "p": [
+          "Completed my high-school internship in the IT department of Floteks A.Ş., working on user support, firewall management with Fortinet products, server and network administration — gaining hands-on experience with tools used across the industry."
+        ]
+      }
+    ],
+    "eduTitle": "Education",
+    "edu": [
+      {
+        "t": "2017 — 2022",
+        "b": "Management Information Systems · BSc",
+        "s": "Sivas Cumhuriyet University · Graduated as an honours student. Co-founding vice president of CüSiber; we organised trainings and conferences."
+      },
+      {
+        "t": "2020 — 2023",
+        "b": "Web Design and Coding · Associate Degree",
+        "s": "Anadolu University Open Education Faculty"
+      },
+      {
+        "t": "2016 — 2018",
+        "b": "Computer Programming · Associate Degree",
+        "s": "Uludağ University · Active member of UHAVK, with a focus on air sports."
+      }
+    ],
+    "certTitle": "Certificates",
+    "certs": [
+      {
+        "t": "Jul 2022",
+        "b": "Advanced Entrepreneurship Training",
+        "s": "KOSGEB"
+      },
+      {
+        "t": "Jul 2022",
+        "b": "Traditional Entrepreneurship Training",
+        "s": "KOSGEB"
+      },
+      {
+        "t": "Feb 2022",
+        "b": "CyberOps Associate",
+        "s": "Cisco · Fundamentals of SOC analysis: monitoring, incident response and threat analysis"
+      },
+      {
+        "t": "Jan 2022",
+        "b": "CCNA: Introduction to Networks",
+        "s": "Cisco"
+      },
+      {
+        "t": "Nov 2021",
+        "b": "NDG Linux Unhatched",
+        "s": "Cisco Networking Academy"
+      },
+      {
+        "t": "Oct 2021",
+        "b": "Introduction to Cybersecurity",
+        "s": "Cisco"
+      },
+      {
+        "t": "Sep 2021",
+        "b": "English · Pre Intermediate / B1",
+        "s": "YDS Academy"
+      },
+      {
+        "t": "Feb 2020",
+        "b": "Building Websites with Laravel",
+        "s": "Istanbul Business Institute · Credential ID: 0902010290022"
+      }
+    ],
+    "eventsTitle": "Conferences and trainings",
+    "eventsText": "Some as a participant, some as an organiser.",
+    "events": [
+      {
+        "t": "2024",
+        "b": "Hacktrick 2024",
+        "s": "Participant · BTK, Ankara"
+      },
+      {
+        "t": "2022",
+        "b": "Hacktrick 2022",
+        "s": "Participant · BTK, Ankara"
+      },
+      {
+        "t": "2018",
+        "b": "Hacktrick'18",
+        "s": "Participant · BTK, Ankara"
+      },
+      {
+        "t": "2017",
+        "b": "Hacktrick'17",
+        "s": "Participant · BTK, Ankara"
+      },
+      {
+        "t": "2017",
+        "b": "Cezeri Cyber Security Academy",
+        "s": "Participant"
+      },
+      {
+        "t": "4 Dec 2017",
+        "b": "CüSiber Cyber Security Conference",
+        "s": "Organiser & participant · Cumhuriyet University, Sivas. A full-day conference with five speakers: Applied Information Security Awareness (İsmail Saygılı), Careers in Cyber Security (Ertuğrul Başaranoğlu), Our Footprints in Search Engines (Hamza Şamlıoğlu), PowerShell and Client Side Attacks (Halil Dalabasmaz), 50 Shades of MS-SQL (Eyüp Çelik)."
+      },
+      {
+        "t": "9-10 Dec 2017",
+        "b": "Introduction to Cyber Security & Malware and Cryptology",
+        "s": "Organiser & participant · CüSiber, Sivas. A two-day training programme: Introduction to Cyber Security (Fatih Mehmet Dişçioğlu), Malware and Cryptology (Kağan Işıldak)."
+      },
+      {
+        "t": "24 Nov 2017",
+        "b": "Reconnaissance and Information Gathering Training",
+        "s": "Organiser & participant · CüSiber, Sivas"
+      },
+      {
+        "t": "14-15 Oct 2017",
+        "b": "Linux 101 Training",
+        "s": "Organiser & participant · CüSiber, Sivas"
+      }
+    ]
+  }
+}

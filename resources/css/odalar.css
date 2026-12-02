@@ -1,0 +1,108 @@
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Bina: menünün altından ekranın sonuna kadar ---------- */
+.bina {
+  position: relative; height: calc(100dvh - var(--nav-h) - var(--tab-h)); min-height: 460px;
+  --kuyu: clamp(64px, 6vw, 96px); --duvar: 8px;
+  background: #1d2240; border-bottom: var(--duvar) solid #1d2240;
+}
+.odalar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: var(--duvar); height: 100%; margin-right: calc(var(--kuyu) + var(--duvar)); }
+.oda { position: relative; display: block; overflow: hidden; color: inherit; text-decoration: none; background: #090b16; isolation: isolate; container-type: size; }
+
+/* Çizim, object-fit: cover + konum %62 gibi yerleşir; efektler bu kutunun içinde çizimin koordinatıyla durur */
+.sahne-ic { position: absolute; left: 50%; top: 62%; width: max(100cqw, calc(100cqh * 1080 / 876)); aspect-ratio: 1080 / 876; transform: translate(-50%, -62%); z-index: -1; }
+.arka { display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: brightness(.55) saturate(.8); transition: filter .3s steps(3); }
+.arka.gun { display: none; }
+/* Açık tema: gündüz binası (duvarlar ve asansör kuyusu da açık) */
+html.gunduz .bina { background: #c9bd9f; border-bottom-color: #c9bd9f; }
+html.gunduz .kuyu { background: repeating-linear-gradient(90deg, transparent 0 14%, rgba(43,48,84,.14) 14% 16%, transparent 16% 84%, rgba(43,48,84,.14) 84% 86%, transparent 86%), #e6dcc4; }
+html.gunduz .kabin { background: linear-gradient(180deg, #f6eedb, #d9ccad); border-color: #5a608a; box-shadow: inset 0 0 0 3px #efe5cd; }
+html.gunduz .kabin::before { background: #5a608a; }
+html.gunduz .gunduz-var .arka.gece { display: none; }
+html.gunduz .gunduz-var .arka.gun { display: block; filter: brightness(.82) saturate(.9); }
+.oda::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 88%, color-mix(in srgb, var(--acc) 38%, transparent), transparent 70%); mix-blend-mode: screen; opacity: 0; transition: opacity .3s steps(3); pointer-events: none; }
+.oda.isik .arka, .oda:hover .arka, .oda:focus-visible .arka, .oda.hedef .arka,
+html.gunduz .gunduz-var .oda:is(.isik, :hover, :focus-visible, .hedef) .arka.gun { filter: brightness(1.05) saturate(1.05); }
+.oda:hover::after, .oda:focus-visible::after, .oda.hedef::after { opacity: 1; }
+.oda:focus-visible { outline: 4px solid var(--acc); outline-offset: -4px; }
+
+/* Açılış: ışıklar sırayla yanar */
+.bina.acilis .oda:not(.yandi) .arka { filter: brightness(.1) saturate(.4); }
+.bina.acilis .oda:not(.yandi) .fxler, .bina.acilis .oda:not(.yandi) .levha, .bina.acilis .oda:not(.yandi) .tv-ekran { opacity: 0; }
+.levha { transition: background .15s steps(2), opacity .2s steps(2); }
+
+/* ---------- Canlı oda efektleri ---------- */
+.fxler { position: absolute; inset: 0; opacity: .45; transition: opacity .3s steps(3); }
+.oda.isik .fxler, .oda:hover .fxler, .oda.hedef .fxler { opacity: 1; }
+.fx { position: absolute; display: block; transform: translate(-50%, -50%); pointer-events: none; }
+.fx-isik { width: 14%; height: 14%; background: radial-gradient(circle, rgba(255, 205, 130, .55), rgba(255, 170, 80, .18) 45%, transparent 70%); mix-blend-mode: screen; animation: titrek 5s steps(1) infinite; animation-delay: var(--g); }
+@keyframes titrek { 0%, 100% { opacity: 1; } 47% { opacity: .82; } 49% { opacity: 1; } 76% { opacity: .9; } }
+.fx-ekran { width: 10%; height: 9%; background: radial-gradient(ellipse, rgba(120, 175, 255, .5), rgba(80, 130, 255, .15) 55%, transparent 75%); mix-blend-mode: screen; animation: ekran 3.2s steps(3) infinite alternate; animation-delay: var(--g); }
+@keyframes ekran { from { opacity: .55; } to { opacity: 1; } }
+.fx-tv { background: radial-gradient(ellipse, rgba(150, 225, 255, .6), rgba(90, 160, 255, .2) 55%, transparent 75%); mix-blend-mode: screen; animation: tv 1.1s steps(1) infinite; }
+@keyframes tv { 0% { opacity: .9; filter: hue-rotate(0deg); } 20% { opacity: .55; } 35% { opacity: 1; filter: hue-rotate(40deg); } 60% { opacity: .7; } 80% { opacity: 1; filter: hue-rotate(-30deg); } }
+.fx-led { width: 1%; aspect-ratio: 1; height: auto; background: var(--c, #ff5c6c); box-shadow: 0 0 6px var(--c, #ff5c6c); animation: led 1.6s steps(1) infinite; animation-delay: var(--g); }
+@keyframes led { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+.fx-yildiz { width: .7%; aspect-ratio: 1; height: auto; background: #fff; animation: led 2.6s steps(1) infinite; animation-delay: var(--g); }
+.fx-yagmur { background: repeating-linear-gradient(100deg, transparent 0 9px, rgba(190, 210, 255, .22) 9px 10px, transparent 10px 23px); background-size: 46px 46px; mix-blend-mode: screen; animation: yagmur .5s steps(4) infinite linear; }
+@keyframes yagmur { to { background-position: -8px 46px; } }
+.fx-buhar { width: 3%; height: 12%; transform: translate(-50%, -100%); }
+.fx-buhar b { position: absolute; left: 30%; bottom: 0; width: 30%; aspect-ratio: 1; background: rgba(230, 236, 255, .55); animation: buhar 2.4s steps(6) infinite; }
+.fx-buhar b:nth-child(2) { animation-delay: .8s; left: 50%; } .fx-buhar b:nth-child(3) { animation-delay: 1.6s; left: 20%; }
+@keyframes buhar { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-260%); opacity: 0; } }
+/* Gündüz: lambalar sönük, yıldız ve yağmur yok */
+html.gunduz .gunduz-var :is(.fx-isik, .fx-yildiz, .fx-yagmur, .fx-tv, .tv-ekran) { display: none; } /* gündüz çiziminde TV yeri farklı */
+
+/* Stüdyo TV'si: sıradaki/son bölümün afişi (ekran perspektifli bir dörtgen) */
+.tv-ekran { position: absolute; left: 86.9%; top: 38.7%; width: 9.1%; height: 19.7%; clip-path: polygon(0 15.7%, 100% 0, 100% 100%, 0 91.4%); background: #0a0e24; opacity: .35; transition: opacity .3s steps(3); }
+.tv-ekran img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; image-rendering: pixelated; filter: saturate(1.15) contrast(1.05); }
+.tv-ekran::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px); }
+.oda.isik .tv-ekran, .oda:hover .tv-ekran, .oda.hedef .tv-ekran { opacity: .95; }
+
+/* ---------- Levha (üzerine gelince son içeriği gösterir) ---------- */
+.levha { position: absolute; left: 16px; top: 16px; display: grid; max-width: calc(100% - 32px); padding: 7px 12px 8px; background: rgba(6, 8, 24, .84); border: 3px solid var(--acc); box-shadow: 4px 4px 0 var(--shadow); }
+.levha b { font: 400 clamp(17px, 1.6vw, 24px)/1.15 var(--font-pixel); color: var(--acc-l); white-space: nowrap; }
+.levha small { font: clamp(16px, 1.3vw, 20px)/1.1 var(--font-term); color: var(--muted); }
+.levha .on { display: block; max-width: 30ch; max-height: 0; overflow: hidden; opacity: 0; font: 500 14px/1.35 var(--font-body); color: var(--soft); transition: max-height .2s steps(3), opacity .2s steps(2), margin .2s steps(2); }
+.oda:is(:hover, :focus, .hedef) .levha .on { max-height: 4.2em; opacity: 1; margin-top: 4px; }
+.oda:hover .levha, .oda.hedef .levha, .oda:focus-visible .levha { background: color-mix(in srgb, var(--acc) 24%, #060818); } /* iki temada da koyu */
+.oda .oda-poz, .oda-balon { display: none; }
+
+/* ---------- SOC zemininde bug'lar (tıklayınca ezilir, odaya gitmez) ---------- */
+.buglar { position: absolute; left: 4%; right: 46%; bottom: 5%; height: 22px; z-index: 2; }
+.bbug { position: absolute; top: 0; left: 0; width: 25px; height: 22px; cursor: crosshair; animation: emekle calc(7s + var(--i) * 1.9s) linear infinite alternate; animation-delay: calc(var(--i) * -2.3s); }
+.bbug svg { width: 100%; height: 100%; image-rendering: pixelated; }
+.bbug.ezik { animation-play-state: paused; pointer-events: none; }
+.bbug.ezik svg { transform: scaleY(.3) translateY(28px); filter: grayscale(1) brightness(.6); }
+@keyframes emekle { from { left: 0; } to { left: calc(100% - 25px); } }
+
+/* ---------- Asansör: binanın sağ kenarı ---------- */
+.kuyu { position: absolute; top: 0; bottom: 0; right: 0; width: var(--kuyu); overflow: hidden; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 14%, rgba(164,181,255,.08) 14% 16%, transparent 16% 84%, rgba(164,181,255,.08) 84% 86%, transparent 86%), #0b0e1d; }
+.kabin { position: absolute; left: 8%; right: 8%; top: 0; height: 40%; max-height: 220px; background: linear-gradient(180deg, #2b3264, #1a1f40); border: 3px solid var(--line-2); box-shadow: inset 0 0 0 3px #10142b; will-change: transform; }
+.kabin::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 2000px; margin-left: -1.5px; background: #3a4384; }
+.gosterge { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); font: 22px/1 var(--font-term); color: var(--red); background: #05060d; padding: 1px 7px; border: 2px solid #2a3161; text-shadow: 0 0 6px var(--red); }
+
+/* ---------- Maskot ---------- */
+.maskot { position: absolute; left: 0; top: 0; height: clamp(110px, 17vh, 190px); z-index: 4; pointer-events: none; will-change: transform; }
+.maskot img { height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(0,0,0,.45)); }
+.maskot.sola img { transform: scaleX(-1); }
+.maskot.gizli { opacity: 0; }
+.balon { position: absolute; left: 50%; bottom: calc(100% + 10px); width: max-content; max-width: 270px; transform: translateX(-50%); font: 19px/1.15 var(--font-term); color: var(--ink); background: var(--panel-2); border: 3px solid var(--acc, var(--blue)); box-shadow: 4px 4px 0 var(--shadow); padding: 6px 10px; opacity: 0; transition: opacity .2s steps(2); }
+.balon.acik { opacity: 1; }
+.balon.ipucu { font-size: 17px; color: var(--soft); }
+.balon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 10px; height: 10px; margin-left: -5px; background: var(--acc, var(--blue)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* ---------- Mobil: asansör yok, 2 sütun × 3 sıra; maskot ışığı yanan odada durup selam verir ---------- */
+@media (max-width: 720px) {
+  .bina { --kuyu: 0px; min-height: 520px; }
+  .odalar { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); margin-right: 0; }
+  .kuyu, .maskot, .levha .on { display: none; }
+  .levha { left: 8px; top: 8px; padding: 4px 8px 5px; }
+  .levha b { font-size: 15px; } .levha small { font-size: 16px; }
+  .oda.isik .oda-poz { display: block; position: absolute; right: 8%; bottom: 7%; height: 46%; width: auto; image-rendering: pixelated; filter: drop-shadow(0 3px 0 rgba(0,0,0,.45)); }
+  .oda.isik .oda-balon { display: block; position: absolute; left: 8px; right: 8px; top: 64px; font: 16px/1.1 var(--font-term); color: var(--ink); background: var(--panel-2); border: 2px solid var(--acc); padding: 4px 7px; }
+  .buglar { right: 40%; }
+}
+
+@media (prefers-reduced-motion: reduce) { .fx, .fx b, .bbug { animation: none !important; } }
