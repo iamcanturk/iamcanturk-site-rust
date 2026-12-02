@@ -125,3 +125,4 @@ p99: nginx 11–27 ms; önbellekli Rust 3–7 ms. Önbellekli ölçümde nginx s
 - **Geri dönüş:** `cp /root/iamcanturk.dev.conf.astro-20261202-214851 /etc/nginx/sites-enabled/iamcanturk.dev.conf && nginx -t && systemctl reload nginx`.
 - CloudPanel arayüzünden vhost kaydedilirse bu dosyanın üstüne yazar: vhost değişikliği `deploy/nginx-iamcanturk.dev.conf`'tan yapılmalı.
 - Sonraki yayınlar: `SUNUCU=root@<ip> SSH_ANAHTAR=<anahtar> deploy/yayinla.sh` (commit'siz değişiklikle çalışmaz; yeni sürüm cevap vermezse eski sürüme döner).
+- **Honeypot kaydının doğrulanması:** geçişten sonraki ilk dakikalarda canlıya tuzak isteği gelmedi. Canlıya test isteği atmak Can'ın kaydına sahte satır ekleyeceği için aynı `map` + `access_log if=` + `@statik` kurgusu yerelde nginx 1.31.10 ile denendi: `/.env`, `GET`/`POST /wp-login.php` sadece `honeypot.log`'a (aynı biçim), `/yazilar/` ve görsel sadece `access.log`'a düştü; servis kapalıyken `@statik` cevap verdi.
