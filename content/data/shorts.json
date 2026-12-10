@@ -2373,5 +2373,86 @@
     ],
     "checklist": [],
     "ozet": "Graz Teknik Üniversitesi'nin USENIX Security 2025'te yayımlanan ChoiceJacking çalışmasında sahte şarj aleti kendini klavye gibi tanıtıp telefondaki 'Verilere erişime izin verilsin mi?' sorusunu kendisi onaylıyor; en hızlı denemede 133 milisaniye. 8 üreticinin 11 cihazında dosyalara ulaşıldı, gerçek bir saldırı bildirilmedi ve üreticiler güncelleme yayınladı; halka açık USB yerine kendi adaptörünü prize takmak ve telefonu güncel tutmak yeterli."
+  },
+  {
+    "id": "fortimanager-iz",
+    "no": 34,
+    "date": "2026-12-10",
+    "yayin": "2026-12-10T21:00:00+03:00",
+    "kind": "ozel",
+    "title": [
+      "İçeride",
+      "biri var"
+    ],
+    "subtitle": "Gerçek Olay",
+    "hook": "FortiManagerında bu dosya varsa, içeride biri var.",
+    "desc": "FortiManager, şirketlerin FortiGate firewalllarını tek merkezden yönetiyor.",
+    "tags": [],
+    "scenes": [
+      {
+        "say": "FortiManagerında bu dosya varsa, içeride biri var.",
+        "caption": "FortiManager'ında bu dosya varsa, içeride biri var."
+      },
+      {
+        "say": "FortiManager, şirketlerin FortiGate firewalllarını tek merkezden yönetiyor.",
+        "caption": "FortiManager, şirketlerin FortiGate firewall'larını tek merkezden yönetiyor."
+      },
+      {
+        "say": "Bu yüzden o ele geçirilirse, zarar tek cihazda kalmayabilir.",
+        "caption": "Bu yüzden o ele geçirilirse, zarar tek cihazda kalmayabilir."
+      },
+      {
+        "say": "Fortinet dokuz Aralıkta şifresiz komut çalıştıran bir açık duyurdu.",
+        "caption": "Fortinet 9 Aralık'ta şifresiz komut çalıştıran bir açık duyurdu."
+      },
+      {
+        "say": "Şirket açıkça yazdı: bu açık şu an saldırılarda kullanılıyor.",
+        "caption": "Şirket açıkça yazdı: bu açık şu an saldırılarda kullanılıyor."
+      },
+      {
+        "say": "Saldırılan cihazlarda tmp klasörüne bir dosya ekleniyor. Adı a auth keys nokta bak.",
+        "caption": "Saldırılan cihazlarda /tmp klasörüne bir dosya ekleniyor. Adı a_auth_keys.bak."
+      },
+      {
+        "say": "Aynı gün dokuz nokta sekizlik ikinci bir açık çıktı.",
+        "caption": "Aynı gün 9.8'lik ikinci bir açık çıktı."
+      },
+      {
+        "say": "Onu Fortinetin kendi ekibi bir yapay zekâ modeliyle buldu: Claude Mythos.",
+        "caption": "Onu Fortinet'in kendi ekibi bir yapay zekâ modeliyle buldu: Claude Mythos."
+      },
+      {
+        "say": "Tuzak şu: o açığın yaması yedi nokta altı nokta sekiz sürümü.",
+        "caption": "Tuzak şu: o açığın yaması 7.6.8 sürümü."
+      },
+      {
+        "say": "Ama saldırılarda kullanılan açık tam da yedi nokta altı nokta sekizde var.",
+        "caption": "Ama saldırılarda kullanılan açık tam da 7.6.8'de var."
+      },
+      {
+        "say": "Orada durduysan bir kapıyı kapattın, ötekini açık bıraktın.",
+        "caption": "Orada durduysan bir kapıyı kapattın, ötekini açık bıraktın."
+      },
+      {
+        "say": "Kontrol tek komut, ekranda. Dosya listede varsa olay müdahalesi başlat.",
+        "caption": "Kontrol tek komut, ekranda. Dosya listede varsa olay müdahalesi başlat."
+      },
+      {
+        "say": "Yoksa bile sürümü yükselt. Yedi nokta altı nokta dokuz ya da sekiz nokta sıfır nokta üç.",
+        "caption": "Yoksa bile sürümü yükselt. 7.6.9 ya da 8.0.3."
+      },
+      {
+        "say": "Yönetim arayüzünü de sadece yöneticilerin IP adreslerine aç.",
+        "caption": "Yönetim arayüzünü de sadece yöneticilerin IP adreslerine aç."
+      },
+      {
+        "say": "Şirketinde Fortinet yöneten IT'ciye gönder.",
+        "caption": "Şirketinde Fortinet yöneten IT'ciye gönder."
+      }
+    ],
+    "checklist": [],
+    "ozet": "Fortinet 9 Aralık 2026'da FortiManager ve FortiAnalyzer'daki CVE-2026-147577'nin (CVSS 9.6) saldırılarda kullanıldığını duyurdu: şifre gerekmeden komut çalıştırılabiliyor ve saldırılan cihazlara /tmp/a_auth_keys.bak dosyası ekleniyor. 8.0.1–8.0.2 ve 7.6.8 etkileniyor; 'diagnose system filesystem list tmp' ile kontrol edip 8.0.3 ya da 7.6.9'a geçmek ve yönetim arayüzünü yalnız yönetici IP'lerine açmak gerekiyor.",
+    "yazi": "/fortimanager-cve-2026-147577-a-auth-keys-bak/",
+    "poster": "/shorts/fortimanager-iz.jpg"
   }
 ]

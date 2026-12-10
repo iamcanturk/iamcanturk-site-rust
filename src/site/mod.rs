@@ -225,6 +225,8 @@ pub fn short_text(s: &Value, l: Lang) -> Value {
         "desc": e.map(|e| e.get("desc").cloned().unwrap_or(json!(""))).unwrap_or_else(|| s["desc"].clone()),
         "why": match e { Some(e) => e.get("why").cloned().unwrap_or(Value::Null), None => s.get("why").cloned().unwrap_or(Value::Null) },
         "ozet": match e { Some(e) => e.get("ozet").cloned().unwrap_or(Value::Null), None => s.get("ozet").cloned().unwrap_or(Value::Null) },
+        // bölümün Türkçe teknik yazısı (site yolu); İngilizce sayfada gösterilmez
+        "yazi": if e.is_some() { Value::Null } else { s.get("yazi").cloned().unwrap_or(Value::Null) },
         "captions": captions,
         "says": s["scenes"].as_array().map(|a| a.iter().map(|x| x["say"].clone()).collect::<Vec<_>>()).unwrap_or_default(),
         // zod varsayılanı: İngilizce varsa onun listesi (yoksa boş), yoksa Türkçe liste

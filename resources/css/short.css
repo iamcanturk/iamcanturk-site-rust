@@ -2,6 +2,7 @@
 .ig-wrap .instagram-media, .ig-wrap iframe { min-width: 0 !important; width: 100% !important; margin: 0 !important; border-radius: 12px !important; }
 .ozet { margin-top: 26px; padding: 16px 18px; background: var(--panel); border: var(--px) solid var(--line); border-left: 6px solid var(--acc); }
 .ozet h2 { margin: 0 0 6px; font-size: 13px; }
+.yazi-link { margin: 14px 0 0; font-weight: 600; }
 .ozet p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); }
 .ig-wrap blockquote { background: var(--panel); border: var(--px) solid var(--line); padding: 18px; text-align: center; }
 .ig-facade { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: var(--px) solid var(--line); background: var(--panel); cursor: pointer; overflow: hidden; border-radius: 12px; }

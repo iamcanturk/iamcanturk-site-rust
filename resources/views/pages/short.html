@@ -49,6 +49,9 @@
             <p>{{ x.ozet }}</p>
           </section>
         {% endif %}
+        {% if x.yazi %}
+          <p class="yazi-link"><a href="{{ x.yazi }}">Detaylı teknik yazı: kontrol komutları, sürüm tablosu ve geçici önlemler →</a></p>
+        {% endif %}
 
         {% if metin %}
           <article class="prose" style="margin-top:34px">
